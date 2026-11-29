@@ -319,3 +319,32 @@ a:hover {
 }
 
 .welcome-box { margin-bottom: 0; }
+
+/*glitch da pagina edit */
+.glitch {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glitch img {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: show 0.05s forwards;
+}
+
+.glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: show 0.1s 4.6s forwards;
+}
+
+
+
+@keyframes show { to { opacity: 1; } }

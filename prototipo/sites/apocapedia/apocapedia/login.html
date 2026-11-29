@@ -47,6 +47,21 @@
       </form>
     </main>
   </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var user = document.getElementById("username").value.trim().toLowerCase();
+      var pass = document.getElementById("password").value;
+
+      if (user === "sana" && pass === "venus") {
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("login-error").textContent = "Wrong username or password.";
+      }
+    });
+  </script>
 </body>
+
+
 
 </html>
