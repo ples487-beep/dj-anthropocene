@@ -1,2 +1,7 @@
 prototipo/addons/godot_cef/bin/
 .godot/
+# Godot CEF binaries and runtime files
+prototipo/addons/godot_cef/bin/
+prototipo/addons/godot_cef/runtime-install.lock
+prototipo/addons/godot_cef/godot_cef_bootstrap.gdextension.uid
+prototipo/addons/godot_cef/godot_cef_bootstrap.gdextension
