@@ -792,7 +792,7 @@ material_override = ExtResource("3_v2584")
 mesh = SubResource("ArrayMesh_n5gca")
 
 [node name="monitor_Cube" type="MeshInstance3D" parent="." unique_id=269466953]
-transform = Transform3D(-0.82650536, -0.015607673, -3.1184548e-09, 0, 2.3515594e-07, -0.8265649, 0.013080441, -0.9861919, -1.9704378e-07, 13.4041, 4.3336625, 2.9209213)
+transform = Transform3D(-0.82356244, -0.019119183, -2.521579e-09, 0, 2.8806275e-07, -0.6683594, 0.013033866, -1.2080714, -1.5932936e-07, 13.4041, 4.3336625, 2.9209213)
 material_override = ExtResource("3_v2584")
 mesh = SubResource("ArrayMesh_a8n6e")
 
@@ -820,12 +820,6 @@ mesh = SubResource("ArrayMesh_iu44l")
 transform = Transform3D(-6.41299, 7.600869e-07, 6.8567374e-07, -1.0448089e-06, 0, -4.208635, -1.0448089e-06, -4.6653795, 1.11710446e-13, 4.6210957, 9.23175, 14.042674)
 mesh = SubResource("ArrayMesh_hds7k")
 surface_material_override/0 = ExtResource("2_357gm")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1245217301]
-transform = Transform3D(0.90408254, -0.20653453, 0.37413666, 0, -0.8754645, -0.4832824, 0.42735788, 0.43692717, -0.79149216, 5.654594, 5.2146277, 6.014162)
-light_energy = 0.85
-light_indirect_energy = 4.439
-light_volumetric_fog_energy = 4.888
 
 [node name="paredes2" type="CSGCombiner3D" parent="." unique_id=418807656]
 use_collision = true

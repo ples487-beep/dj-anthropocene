@@ -1,7 +1,7 @@
 class_name Computer
 extends StaticBody3D
 
-@export var url: String = "res://sites/apocapedia/apocapedia/login.html"
+@export var url: String = "res://sites/apocapedia/apocapedia/desktop.html"
 @export var power_on_prompt: String = "Turn on computer"
 
 var powered: bool = true

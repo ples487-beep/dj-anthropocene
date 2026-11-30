@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c3y4qh6vct45x" path="res://interaction/interaction_prompt.gd" id="7_prompt"]
 [ext_resource type="Texture2D" uid="uid://bmrb1kxaenuem" path="res://assets/desktop.png" id="8_view"]
 [ext_resource type="Script" uid="uid://cil4qjyoc5vu8" path="res://story/act_1.gd" id="9_act1"]
+[ext_resource type="PackedScene" uid="uid://dfcs3j2katsj" path="res://newroom.tscn" id="9_lbx1e"]
 
 [sub_resource type="StandardMaterial3D" id="Material_wall"]
 albedo_color = Color(0.38, 0.43, 0.46, 1)
@@ -24,57 +25,66 @@ size = Vector2(12.8, 7.2)
 albedo_color = Color(0.26, 0.3, 0.31, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape_window_zone"]
-size = Vector3(2, 2.4, 3)
+size = Vector3(1.9307861, 2.102832, 2.4661713)
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
-background_color = Color(0.06, 0.08, 0.1, 1)
+background_color = Color(0.08356353, 0.10576712, 0.13536882, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.72, 0.8, 0.85, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.18424818, 0.22383028, 0.28979307, 1)
+ambient_light_energy = 1.5
 
 [node name="Room" type="Node3D" unique_id=602109297]
 
-[node name="WallFront" type="CSGBox3D" parent="." unique_id=2095561041]
+[node name="quarto velho" type="Node3D" parent="." unique_id=1874989525]
+
+[node name="WallFront" type="CSGBox3D" parent="quarto velho" unique_id=2095561041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+visible = false
 use_collision = true
 size = Vector3(12, 6, 0.2)
 material = SubResource("Material_wall")
 
-[node name="WallBack" type="CSGBox3D" parent="." unique_id=365400068]
+[node name="WallBack" type="CSGBox3D" parent="quarto velho" unique_id=365400068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -6)
+visible = false
 use_collision = true
 size = Vector3(12, 6, 0.2)
 material = SubResource("Material_wall")
 
-[node name="WallRight" type="CSGBox3D" parent="." unique_id=200701933]
+[node name="WallRight" type="CSGBox3D" parent="quarto velho" unique_id=200701933]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 3, 0)
+visible = false
 use_collision = true
 size = Vector3(12, 6, 0.2)
 material = SubResource("Material_wall")
 
-[node name="WindowHole" type="CSGBox3D" parent="WallRight" unique_id=300450767]
+[node name="WindowHole" type="CSGBox3D" parent="quarto velho/WallRight" unique_id=300450767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+visible = false
 operation = 2
 size = Vector3(3, 2, 1)
 
-[node name="Outside" type="MeshInstance3D" parent="." unique_id=1885906530]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.4, -2.2)
+[node name="Outside" type="MeshInstance3D" parent="quarto velho" unique_id=1885906530]
+transform = Transform3D(-0.7, 0, -1.0569706e-07, 0, 0.7, 0, 1.0569706e-07, 0, -0.7, 0.9031844, 1.944457, 7.207327)
 mesh = SubResource("QuadMesh_outside")
 
-[node name="WallLeft" type="CSGBox3D" parent="." unique_id=1878648047]
+[node name="WallLeft" type="CSGBox3D" parent="quarto velho" unique_id=1878648047]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 3, 0)
+visible = false
 use_collision = true
 size = Vector3(12, 6, 0.2)
 material = SubResource("Material_wall")
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=1061611290]
+[node name="Floor" type="CSGBox3D" parent="quarto velho" unique_id=1061611290]
+visible = false
 use_collision = true
 size = Vector3(12, 0.2, 12)
 material = SubResource("Material_floor")
 
-[node name="Ceiling" type="CSGBox3D" parent="." unique_id=2003654565]
+[node name="Ceiling" type="CSGBox3D" parent="quarto velho" unique_id=2003654565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+visible = false
 use_collision = true
 size = Vector3(12, 0.2, 12)
 material = SubResource("Material_wall")
@@ -91,13 +101,13 @@ default_shot = NodePath("../Shots/Default")
 [node name="Shots" type="Node3D" parent="." unique_id=1359395758]
 
 [node name="Default" type="Camera3D" parent="Shots" unique_id=1682175057]
-transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 1.1908107, 5.75)
+transform = Transform3D(-1, -1.5180806e-08, 8.609462e-08, 0, 0.9848078, 0.1736482, -8.742277e-08, 0.1736482, -0.9848078, 0.9222574, 1.4276745, -1.0718937)
 fov = 70.0
 far = 50.0
 script = ExtResource("5_shot")
 
 [node name="Window" type="Camera3D" parent="Shots" unique_id=2009866999]
-transform = Transform3D(-4.371139e-08, 0.05233596, 0.9986295, 0, 0.9986295, -0.05233596, -1, -2.2876774e-09, -4.3651482e-08, -3.9, 2.6, 0)
+transform = Transform3D(-0.9998995, 0.0014447034, 0.014110409, 0.0014162674, 0.99999696, -0.0020250336, -0.01411329, -0.0020048462, -0.9998985, 1.1940956, 1.802856, 3.6688225)
 fov = 70.0
 far = 50.0
 script = ExtResource("5_shot")
@@ -118,21 +128,17 @@ lines = PackedStringArray("(Is that... screaming? Far away.)", "(And that number
 sets_flag = &"saw_window"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Window" unique_id=1044549253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2934785, 0.20483768, 4.2485304)
 shape = SubResource("BoxShape_window_zone")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1196568483]
 environment = SubResource("Environment_room")
 
-[node name="RoomLight" type="OmniLight3D" parent="." unique_id=1574916893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -0.5)
-light_color = Color(1, 0.94, 0.85, 1)
-light_energy = 1.4
-omni_range = 15.0
-
 [node name="Player" parent="." unique_id=528594453 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.8)
 
 [node name="Computer" parent="." unique_id=16677774 instance=ExtResource("3_pc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.1703131, -0.9692273, 2.281045)
 
 [node name="InteractionPrompt" type="CanvasLayer" parent="." unique_id=940018026]
 script = ExtResource("7_prompt")
@@ -141,3 +147,29 @@ script = ExtResource("7_prompt")
 script = ExtResource("9_act1")
 computer = NodePath("../Computer")
 pc_shot = NodePath("../Computer/Shot")
+
+[node name="quarto" parent="." unique_id=671352920 instance=ExtResource("9_lbx1e")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.004730344, -0.0042688847, 0.93061584)
+
+[node name="WindowTavernFrame" parent="quarto" index="17" unique_id=1546190743]
+transform = Transform3D(-6.41299, 7.600869e-07, 6.8567374e-07, -1.0448089e-06, 0, -4.208635, -1.0448089e-06, -4.6653795, 1.11710446e-13, 4.6210957, 7.2669935, 14.042673)
+
+[node name="buraco janela" parent="quarto/paredes2/parede_janela" parent_id_path=PackedInt32Array(671352920, 1549973969) index="0" unique_id=150485568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38033724, -1.9163666, -0.0005874634)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="quarto" unique_id=1670734848]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 12.289858, 5.2283673, 3.195346)
+light_color = Color(0.8191036, 0.9969807, 0.9999997, 1)
+light_energy = 0.103
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="quarto" unique_id=217997788]
+transform = Transform3D(4, 0, 0, 0, 3.9661744, 0.51909554, 0, -0.51909554, 3.9661744, 4.7882643, 6.8223715, 18.824251)
+light_color = Color(0.9030331, 0.99999994, 0.9999506, 1)
+light_energy = 1.748
+light_indirect_energy = 6.533
+shadow_enabled = true
+shadow_bias = 7.857
+shadow_normal_bias = 1.252
+
+[editable path="Computer"]
+[editable path="quarto"]

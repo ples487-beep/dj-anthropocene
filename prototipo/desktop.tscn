@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bgehurpev4gfp" path="res://assets/tempicon2.png" id="2_qcmjx"]
 [ext_resource type="Texture2D" uid="uid://cbfs3s7s4qrx1" path="res://assets/tempicon1.png" id="3_ed6rk"]
 [ext_resource type="Texture2D" uid="uid://c8c8waumo8duu" path="res://assets/tempicon3.png" id="4_wiyix"]
+[ext_resource type="PackedScene" uid="uid://cd161fahtc8al" path="res://janela.tscn" id="6_wiyix"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_my12u"]
 
@@ -99,22 +100,40 @@ text = "trash
 "
 horizontal_alignment = 1
 
-[node name="broswer" type="Panel" parent="desktop" unique_id=1471047567]
+[node name="broswer" parent="desktop" unique_id=522173733 instance=ExtResource("6_wiyix")]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 88.0
-offset_right = 940.0
-offset_bottom = 600.0
-
-[node name="titlebar" type="ColorRect" parent="desktop/broswer" unique_id=1756973405]
-layout_mode = 0
-offset_right = 860.0
-offset_bottom = 32.0
-color = Color(0, 0.56936723, 0.94766134, 1)
-
-[node name="Cef" type="CefTexture" parent="desktop/broswer" unique_id=862530577]
-url = "res://sites/apocapedia/apocapedia/login.html"
-layout_mode = 0
-offset_top = 28.0
+offset_left = 0.0
+offset_top = 0.0
 offset_right = 860.0
 offset_bottom = 512.0
+
+[node name="Button" parent="desktop/broswer/titlebar" parent_id_path=PackedInt32Array(522173733, 1633603306) index="0" unique_id=1586526696]
+text = "x"
+
+[node name="Panel" type="Panel" parent="desktop" unique_id=1243312643]
+layout_mode = 0
+offset_right = 555.0
+offset_bottom = 680.0
+
+[node name="titlebar" type="ColorRect" parent="desktop/Panel" unique_id=2046912434]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.5686275, 0.9490196, 1)
+
+[node name="header" type="HBoxContainer" parent="desktop/Panel" unique_id=858458487]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="mensagens" type="VBoxContainer" parent="desktop/Panel" unique_id=1471586472]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="chat" type="VBoxContainer" parent="desktop/Panel" unique_id=1128972585]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[editable path="desktop/broswer"]

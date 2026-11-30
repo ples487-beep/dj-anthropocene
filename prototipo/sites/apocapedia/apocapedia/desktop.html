@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Desktop</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Tahoma,sans-serif}
+body{background:linear-gradient(160deg,#6fc3f0,#2a7fc4 60%,#1b5a9a)}
+.icon{position:absolute;left:30px;top:30px;width:90px;text-align:center;color:#fff;cursor:pointer;text-shadow:0 1px 3px #000}
+.icon div{width:56px;height:56px;margin:0 auto 6px;background:#fff;border-radius:12px;opacity:.9}
+.win{position:absolute;left:160px;top:50px;width:640px;height:420px;background:#e8f4fc;border:1px solid #fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;flex-direction:column}
+.bar{padding:6px 10px;background:linear-gradient(#dff1fc,#9fd2f0);border-radius:8px 8px 0 0;cursor:move;user-select:none;display:flex;justify-content:space-between}
+.bar b{cursor:pointer}
+iframe{flex:1;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="icon" onclick="document.getElementById('w').style.display='flex'">
+  <div></div>Apocapedia
+</div>
+
+<div class="win" id="w">
+  <div class="bar" id="bar"><span>Apocapedia</span><b onclick="document.getElementById('w').style.display='none'">x</b></div>
+  <iframe src="login.html"></iframe>
+</div>
+
+<script>
+var w = document.getElementById('w'), bar = document.getElementById('bar');
+var dx = 0, dy = 0, drag = false;
+bar.onpointerdown = function(e){
+  if (e.target.tagName === 'B') return;
+  drag = true; dx = e.clientX - w.offsetLeft; dy = e.clientY - w.offsetTop;
+  bar.setPointerCapture(e.pointerId);
+};
+bar.onpointermove = function(e){
+  if (!drag) return;
+  w.style.left = (e.clientX - dx) + 'px';
+  w.style.top = (e.clientY - dy) + 'px';
+};
+bar.onpointerup = function(){ drag = false; };
+</script>
+</body>
+</html>
