@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://db05d0t7kkw3y"]
+
+[ext_resource type="PackedScene" uid="uid://ddahdqpfjeyq2" path="res://quarto.glb" id="1_o02vu"]
+
+[node name="quarto" unique_id=1528903160 instance=ExtResource("1_o02vu")]
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." index="20" unique_id=45267259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.112635, 5.4931765, 3.78473)
+light_color = Color(0.122513615, 0.1115103, 0.01870823, 1)
+light_energy = 6.255
+light_indirect_energy = 1.16

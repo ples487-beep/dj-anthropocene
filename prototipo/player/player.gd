@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var speed: float = 4.0
+@export var speed: float = 1.5
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
 
@@ -32,18 +32,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_sprite(movement)
 
-
+#ela anda para a frente agora : O 
 func _update_sprite(movement: Vector2) -> void:
 	if movement.is_zero_approx():
 		sprite.stop()
 		return
 
 	var animation := sprite.animation
-	if not is_zero_approx(movement.x):
+	if absf(movement.x) > absf(movement.y):
 		animation = &"walk_right" if movement.x > 0.0 else &"walk_left"
+	else:
+		animation = &"walk_front" if movement.y > 0.0 else &"walk_back"
 	if sprite.animation != animation or not sprite.is_playing():
 		sprite.play(animation)
-
 
 func set_input_lock(reason: StringName, locked: bool) -> void:
 	if locked:

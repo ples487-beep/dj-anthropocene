@@ -345,6 +345,14 @@ a:hover {
   animation: show 0.1s 4.6s forwards;
 }
 
+.card .page {
+  min-height: calc(70vh / var(--z, 1));
+}
+
+.layout {
+  min-height: calc(100vh / var(--z, 1));
+}
+
 
 
 @keyframes show { to { opacity: 1; } }

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://nl1j7xuxksbu"]
 
+[ext_resource type="Script" uid="uid://b418jjevt5er7" path="res://desktop.gd" id="1_ed6rk"]
 [ext_resource type="Texture2D" uid="uid://cfl2o77syklxr" path="res://assets/wallpaper.jpg" id="1_qcmjx"]
 [ext_resource type="Texture2D" uid="uid://bgehurpev4gfp" path="res://assets/tempicon2.png" id="2_qcmjx"]
 [ext_resource type="Texture2D" uid="uid://cbfs3s7s4qrx1" path="res://assets/tempicon1.png" id="3_ed6rk"]
@@ -14,6 +15,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_ed6rk")
 
 [node name="desktop" type="TextureRect" parent="desktop" unique_id=1010722328]
 layout_mode = 0
@@ -101,11 +103,18 @@ horizontal_alignment = 1
 layout_mode = 0
 offset_left = 80.0
 offset_top = 88.0
-offset_right = 904.0
-offset_bottom = 592.0
+offset_right = 940.0
+offset_bottom = 600.0
 
 [node name="titlebar" type="ColorRect" parent="desktop/broswer" unique_id=1756973405]
 layout_mode = 0
-offset_right = 824.0
+offset_right = 860.0
 offset_bottom = 32.0
 color = Color(0, 0.56936723, 0.94766134, 1)
+
+[node name="Cef" type="CefTexture" parent="desktop/broswer" unique_id=862530577]
+url = "res://sites/apocapedia/apocapedia/login.html"
+layout_mode = 0
+offset_top = 28.0
+offset_right = 860.0
+offset_bottom = 512.0
