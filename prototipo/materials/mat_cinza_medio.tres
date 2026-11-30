@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwukxlp74ldgq"]
+
+[resource]
+albedo_color = Color(0.800828, 0.81445986, 0.852365, 1)
+roughness = 0.91

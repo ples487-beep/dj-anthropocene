@@ -17,11 +17,17 @@ config/features=PackedStringArray("4.7", "Mobile")
 [autoload]
 
 Story="*res://story/story.gd"
+Items="*res://items/items.gd"
 Dialogue="*res://dialogue/dialogue.gd"
 Web="*res://web/web.gd"
 Fx="*res://fx/fx.gd"
 Cutscene="*res://cutscene/cutscene.gd"
 Playtest="*res://playtest/playtest.gd"
+Scenes="*res://scenes/scenes.gd"
+Settings="*res://settings/settings.gd"
+Audio="*res://audio/audio.gd"
+Chat="*res://chat/chat.gd"
+Save="*res://save/save.gd"
 
 [display]
 
@@ -32,14 +38,22 @@ window/size/min_height=480
 [file_customization]
 
 folder_colors={
+"res://apps/": "green",
+"res://audio/": "blue",
 "res://camera/": "red",
+"res://chat/": "teal",
 "res://computer/": "green",
 "res://cutscene/": "purple",
+"res://data/": "yellow",
 "res://dialogue/": "teal",
 "res://fx/": "gray",
 "res://interaction/": "orange",
+"res://items/": "orange",
 "res://player/": "blue",
 "res://room/": "yellow",
+"res://save/": "red",
+"res://scenes/": "teal",
+"res://settings/": "gray",
 "res://sites/": "purple",
 "res://story/": "pink",
 "res://web/": "gray"

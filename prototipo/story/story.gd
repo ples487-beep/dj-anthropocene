@@ -38,3 +38,31 @@ func reset() -> void:
 	for flag in flags():
 		clear_flag(flag)
 	act = 1
+
+
+func wait_for(flag: StringName) -> void:
+	while not has_flag(flag):
+		await flag_changed
+
+
+func wait_for_any(wanted: Array[StringName]) -> StringName:
+	while true:
+		for flag in wanted:
+			if has_flag(flag):
+				return flag
+		await flag_changed
+	return &""
+
+
+func to_dict() -> Dictionary:
+	var names: Array[String] = []
+	for flag in flags():
+		names.append(String(flag))
+	return {"act": act, "flags": names}
+
+
+func from_dict(data: Dictionary) -> void:
+	_flags.clear()
+	for flag in data.get("flags", []):
+		_flags[StringName(str(flag))] = true
+	act = int(data.get("act", 1))

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bp6gj1p45b4wn"]
 
 [ext_resource type="Script" uid="uid://dudd8d8qj2mju" path="res://computer/computer.gd" id="1_terminal"]
-[ext_resource type="Script" path="res://interaction/interactable.gd" id="2_interactable"]
-[ext_resource type="Script" path="res://camera/camera_shot.gd" id="3_shot"]
+[ext_resource type="Script" uid="uid://d3dlf6uv0vu8s" path="res://interaction/interactable.gd" id="2_interactable"]
+[ext_resource type="Script" uid="uid://bou7elqoxc3vw" path="res://camera/camera_shot.gd" id="3_shot"]
 
 [sub_resource type="StandardMaterial3D" id="Material_case"]
 albedo_color = Color(0.16, 0.2, 0.22, 1)
@@ -33,37 +33,43 @@ size = Vector3(0.16, 1.4, 0.7)
 size = Vector3(4.03, 1.55, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape_interaction"]
-size = Vector3(4.8, 2.4, 2.8)
+size = Vector3(2.2694945, 1.4158204, 1.373462)
 
 [node name="Computer" type="StaticBody3D" unique_id=1002123626]
 script = ExtResource("1_terminal")
 
 [node name="Monitor" type="MeshInstance3D" parent="." unique_id=1157741746]
 transform = Transform3D(2.236282, 0, 0, 0, 2.236282, 0, 0, 0, 1, -0.6103945, 2.2648861, -5.3937545)
+visible = false
 mesh = SubResource("BoxMesh_monitor")
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=534385265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6103945, 2.2648861, -5.32)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.6103945, 2.2648861, -5.32)
 mesh = SubResource("QuadMesh_screen")
 
 [node name="Desk" type="MeshInstance3D" parent="." unique_id=1925481538]
 transform = Transform3D(4.0253077, 0, 0, 0, 0.22362813, 0, 0, 0, 1, -0.32161713, 1.5457008, -5.4453144)
+visible = false
 mesh = SubResource("BoxMesh_desk")
 
 [node name="Tower" type="MeshInstance3D" parent="." unique_id=649705114]
 transform = Transform3D(2.236282, 0, 0, 0, 2.236282, 0, 0, 0, 1, 1.0829039, 2.2315912, -5.6492996)
+visible = false
 mesh = SubResource("BoxMesh_tower")
 
 [node name="LeftLeg" type="MeshInstance3D" parent="." unique_id=556268413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.8, -5.4453144)
+visible = false
 mesh = SubResource("BoxMesh_leg")
 
 [node name="RightLeg" type="MeshInstance3D" parent="." unique_id=1650491550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.8, -5.4453144)
+visible = false
 mesh = SubResource("BoxMesh_leg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1469348572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32161713, 0.875, -5.4453144)
+visible = false
 shape = SubResource("BoxShape_desk")
 
 [node name="InteractionArea" type="Area3D" parent="." unique_id=2019023008 node_paths=PackedStringArray("shot")]
@@ -76,13 +82,12 @@ back_prompt = ""
 shot = NodePath("../Shot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=2105607165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.451715, 0.49208987, -0.71326876)
 shape = SubResource("BoxShape_interaction")
 
-[node name="Shot" type="Camera3D" parent="."]
-position = Vector3(-0.6103945, 2.45, -3.4)
-rotation_degrees = Vector3(-4, 0, 0)
+[node name="Shot" type="Camera3D" parent="." unique_id=903256795]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, -0.6103945, 2.45, -3.4)
 fov = 50.0
-near = 0.05
 far = 50.0
 script = ExtResource("3_shot")
 pan_degrees = Vector2(2, 1.5)
