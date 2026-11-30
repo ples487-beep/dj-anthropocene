@@ -1,11 +1,15 @@
 class_name Computer
 extends StaticBody3D
 
+const DESKTOP_SCENE := preload("res://desktop.tscn")
+
 @export var url: String = "res://sites/apocapedia/apocapedia/login.html"
 @export var power_on_prompt: String = "Turn on computer"
 
 var powered: bool = true
+var desktop: Desktop
 
+var _viewport: SubViewport
 var _screen: ComputerScreen
 var _monitor: StandardMaterial3D
 var _use_prompt: String
@@ -14,12 +18,16 @@ var _use_prompt: String
 
 
 func _ready() -> void:
-	var browser := CefTexture.new()
-	browser.enable_accelerated_osr = false
-	browser.url = url
-	Web.attach(browser)
+	_viewport = SubViewport.new()
+	_viewport.size = ComputerScreen.RESOLUTION
+	_viewport.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_viewport)
 
-	_screen = ComputerScreen.new(browser)
+	desktop = DESKTOP_SCENE.instantiate()
+	desktop.home_url = url
+	_viewport.add_child(desktop)
+
+	_screen = ComputerScreen.new(_viewport)
 	add_child(_screen)
 	_screen.closed.connect(_interactable.disengage)
 	_interactable.engaged.connect(_on_engaged)
@@ -29,26 +37,27 @@ func _ready() -> void:
 	_monitor = StandardMaterial3D.new()
 	_monitor.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	$Screen.material_override = _monitor
-
-
-func _process(_delta: float) -> void:
-	var texture := _screen.browser.texture if powered else null
-	if _monitor.albedo_texture != texture:
-		_monitor.albedo_texture = texture
-		_monitor.albedo_color = Color.WHITE if powered else Color(0.02, 0.02, 0.03)
+	_apply_power()
 
 
 func set_powered(value: bool) -> void:
 	powered = value
-	_screen.browser.browser_hidden = not value
 	_interactable.prompt = _use_prompt if value else power_on_prompt
 	if not value:
+		desktop.shut_down()
 		close_screen()
+	_apply_power()
 
 
 func close_screen() -> void:
 	_screen.close()
 	_interactable.disengage()
+
+
+func _apply_power() -> void:
+	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if powered else SubViewport.UPDATE_DISABLED
+	_monitor.albedo_texture = _viewport.get_texture() if powered else null
+	_monitor.albedo_color = Color.WHITE if powered else Color(0.02, 0.02, 0.03)
 
 
 func _on_engaged() -> void:

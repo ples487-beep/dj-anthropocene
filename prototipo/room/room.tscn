@@ -114,7 +114,7 @@ collision_mask = 2
 script = ExtResource("6_interactable")
 prompt = "Look out the window"
 shot = NodePath("../../Shots/Window")
-lines = PackedStringArray("(Is that... screaming? Far away.)", "(And that number again. 13.)")
+text_key = &"window"
 sets_flag = &"saw_window"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Window" unique_id=1044549253]

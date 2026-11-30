@@ -14,6 +14,9 @@ static var current: Interactable
 @export var requires_flag: StringName
 @export var hidden_by_flag: StringName
 @export var sets_flag: StringName
+@export var text_key: StringName
+@export var gives_item: StringName
+@export var requires_item: StringName
 
 
 func _init() -> void:
@@ -35,7 +38,13 @@ func is_available() -> bool:
 		return false
 	if not hidden_by_flag.is_empty() and Story.has_flag(hidden_by_flag):
 		return false
+	if not requires_item.is_empty() and not Items.has(requires_item):
+		return false
 	return true
+
+
+func get_lines() -> PackedStringArray:
+	return lines if text_key.is_empty() else GameData.text(text_key)
 
 
 func in_range() -> bool:
@@ -49,9 +58,11 @@ func is_engaged() -> bool:
 func engage() -> void:
 	if not sets_flag.is_empty():
 		Story.set_flag(sets_flag)
+	if not gives_item.is_empty():
+		Items.add(gives_item)
 	if not hold:
 		engaged.emit()
-		await Dialogue.say_lines(lines)
+		await Dialogue.say_lines(get_lines())
 		return
 	if current:
 		current.disengage()
@@ -61,12 +72,13 @@ func engage() -> void:
 		camera.request(shot)
 	get_tree().call_group(&"player", &"set_input_lock", &"interaction", true)
 	engaged.emit()
-	if lines.is_empty():
+	var text := get_lines()
+	if text.is_empty():
 		return
 	if shot:
 		await get_tree().create_timer(shot.blend_time).timeout
 	if is_engaged():
-		await Dialogue.say_lines(lines)
+		await Dialogue.say_lines(text)
 
 
 func disengage() -> void:

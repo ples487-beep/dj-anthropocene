@@ -25,6 +25,7 @@ var _locked_url: String = ""
 func _ready() -> void:
 	Story.flag_changed.connect(func(_flag: StringName, _value: bool) -> void: _push_state())
 	Story.act_changed.connect(func(_act: int) -> void: _push_state())
+	Items.changed.connect(func(_id: StringName, _owned: bool) -> void: _push_state())
 
 
 func attach(target: CefTexture) -> void:
@@ -35,6 +36,15 @@ func attach(target: CefTexture) -> void:
 	browser.url_changed.connect(_on_url_changed)
 
 
+func detach(target: CefTexture) -> void:
+	if target == null or browser != target:
+		return
+	browser.ipc_message.disconnect(_on_ipc_message)
+	browser.load_finished.disconnect(_on_load_finished)
+	browser.url_changed.disconnect(_on_url_changed)
+	browser = null
+
+
 func current_url() -> String:
 	return browser.url if browser else ""
 
@@ -42,6 +52,8 @@ func current_url() -> String:
 func open(url: String) -> void:
 	if browser:
 		browser.url = url
+	else:
+		get_tree().call_group(&"desktop", &"open_browser", url)
 
 
 func send(type: String, data: Variant = null) -> void:
@@ -58,6 +70,7 @@ func _push_state() -> void:
 	send("state", {
 		"act": Story.act,
 		"flags": Story.flags(),
+		"items": Items.list(),
 		"close_locked": close_locked,
 		"navigation_locked": navigation_locked,
 	})

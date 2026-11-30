@@ -4,7 +4,7 @@
   }
 
   var handlers = {};
-  var state = { act: 1, flags: [], close_locked: false, navigation_locked: false };
+  var state = { act: 1, flags: [], items: [], close_locked: false, navigation_locked: false };
 
   function emit(type, data) {
     (handlers[type] || []).slice().forEach(function (handler) {
@@ -26,6 +26,9 @@
     },
     has: function (flag) {
       return state.flags.indexOf(flag) !== -1;
+    },
+    hasItem: function (item) {
+      return state.items.indexOf(item) !== -1;
     },
     flag: function (flag, value) {
       game.send("flag", { name: flag, value: value !== false });
