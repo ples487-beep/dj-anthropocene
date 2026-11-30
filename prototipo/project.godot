@@ -21,6 +21,7 @@ Dialogue="*res://dialogue/dialogue.gd"
 Web="*res://web/web.gd"
 Fx="*res://fx/fx.gd"
 Cutscene="*res://cutscene/cutscene.gd"
+Playtest="*res://playtest/playtest.gd"
 
 [display]
 

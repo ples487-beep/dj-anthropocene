@@ -5,6 +5,21 @@
 
   var handlers = {};
   var state = { act: 1, flags: [], close_locked: false, navigation_locked: false };
+  var pageId = null;
+
+  function slug(text) {
+    return (text || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 32) || "link";
+  }
+
+  function defaultPage() {
+    var declared = document.documentElement.getAttribute("data-page");
+    if (declared) {
+      return declared;
+    }
+    var parts = location.pathname.split("/").filter(Boolean);
+    var file = (parts.pop() || "").replace(/\.[^.]*$/, "");
+    return slug(file && file !== "index" ? file : parts.pop());
+  }
 
   function emit(type, data) {
     (handlers[type] || []).slice().forEach(function (handler) {
@@ -32,6 +47,13 @@
     },
     glitch: function (duration, strength) {
       game.send("glitch", { duration: duration || 0.6, strength: strength || 1.0 });
+    },
+    // Tells the game (and the playtest log) which page is on screen.
+    page: function (id) {
+      if (id && id !== pageId) {
+        pageId = id;
+        game.send("page", id);
+      }
     }
   };
 
@@ -49,9 +71,20 @@
     emit(message.type, message.data);
   });
 
+  document.addEventListener("DOMContentLoaded", function () {
+    if (pageId === null) {
+      game.page(defaultPage());
+    }
+  });
+
   document.addEventListener("click", function (event) {
-    var link = event.target.closest ? event.target.closest("a[href]") : null;
-    if (link && state.navigation_locked) {
+    var link = event.target.closest ? event.target.closest("a") : null;
+    if (!link) {
+      return;
+    }
+    var href = link.getAttribute("href");
+    game.send("link", { id: link.id || slug(link.textContent), href: href ? link.href : "" });
+    if (href !== null && state.navigation_locked) {
       event.preventDefault();
       event.stopPropagation();
       game.send("link_blocked", link.href);

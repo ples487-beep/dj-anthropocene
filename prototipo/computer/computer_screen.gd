@@ -35,13 +35,17 @@ func _ready() -> void:
 
 
 func open() -> void:
+	if visible:
+		return
 	_set_open(true)
+	Playtest.return_pc()
 	browser.grab_focus()
 
 
 func close() -> void:
 	if visible:
 		_set_open(false)
+		Playtest.leave_pc()
 		closed.emit()
 
 

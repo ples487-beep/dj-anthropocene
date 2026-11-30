@@ -24,6 +24,7 @@ func _ready() -> void:
 	_screen.closed.connect(_interactable.disengage)
 	_interactable.engaged.connect(_on_engaged)
 	_use_prompt = _interactable.prompt
+	_interactable.logged = false  # logged as returnpc/leavepc instead
 	add_to_group(&"computer")
 
 	_monitor = StandardMaterial3D.new()
@@ -46,6 +47,10 @@ func set_powered(value: bool) -> void:
 		close_screen()
 
 
+func is_screen_open() -> bool:
+	return _screen.visible
+
+
 func close_screen() -> void:
 	_screen.close()
 	_interactable.disengage()
@@ -57,6 +62,7 @@ func _on_engaged() -> void:
 	if not _interactable.is_engaged():
 		return
 	if not powered:
+		Playtest.restart_pc()
 		set_powered(true)
 		await get_tree().create_timer(0.6).timeout
 	if _interactable.is_engaged() and powered:

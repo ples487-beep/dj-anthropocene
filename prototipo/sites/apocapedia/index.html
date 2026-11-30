@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-page="venus">
     <head>
         <title>Apocapedia</title>
     </head>
@@ -117,6 +117,7 @@ a {
         <script>
             game.on("state", function () {
                 var year = game.has("venus_2036") ? "2036" : "2026";
+                game.page(year === "2036" ? "2036" : "venus");
                 document.getElementById("edited").textContent = "This page was last edited on 13 October " + year + ".";
                 document.getElementById("sana-online").hidden = !game.has("sana_online");
             });

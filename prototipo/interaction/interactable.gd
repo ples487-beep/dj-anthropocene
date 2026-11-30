@@ -14,6 +14,9 @@ static var current: Interactable
 @export var requires_flag: StringName
 @export var hidden_by_flag: StringName
 @export var sets_flag: StringName
+## Id used in the playtest log; defaults to the node name in lowercase.
+@export var log_id: StringName
+@export var logged: bool = true
 
 
 func _init() -> void:
@@ -46,7 +49,13 @@ func is_engaged() -> bool:
 	return current == self
 
 
+func get_log_id() -> String:
+	return String(log_id) if not log_id.is_empty() else String(name).to_lower()
+
+
 func engage() -> void:
+	if logged:
+		Playtest.interact(get_log_id())
 	if not sets_flag.is_empty():
 		Story.set_flag(sets_flag)
 	if not hold:
