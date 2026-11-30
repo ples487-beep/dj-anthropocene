@@ -71,6 +71,7 @@ mesh = SubResource("BoxMesh_leg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32161713, 0.875, -5.4453144)
 visible = false
 shape = SubResource("BoxShape_desk")
+disabled = true
 
 [node name="InteractionArea" type="Area3D" parent="." unique_id=2019023008 node_paths=PackedStringArray("shot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32161713, 1.2, -4.3)
@@ -86,7 +87,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.451715, 0.49208987, -0.713
 shape = SubResource("BoxShape_interaction")
 
 [node name="Shot" type="Camera3D" parent="." unique_id=903256795]
-transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, -0.6103945, 2.45, -3.4)
+transform = Transform3D(1, 0, 0, 0, 0.998417, -0.056249, 0, 0.056249, 0.998417, -0.621045, 2.299227, -4.670313)
 fov = 50.0
 far = 50.0
 script = ExtResource("3_shot")

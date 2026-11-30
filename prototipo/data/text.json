@@ -2,5 +2,51 @@
 	"window": [
 		"(Is that... screaming? Far away.)",
 		"(And that number again. 13.)"
+	],
+	"opening_wait": [
+		"(Ugh. Come on, come on...)",
+		"(This thing takes forever to start.)",
+		"(I could look around while it loads.)"
+	],
+	"opening_booted": [
+		"(Finally.)",
+		"(...and Misaki spammed me again.)"
+	],
+	"opening_need_login": [
+		"(An account? I don't remember ever signing up for this.)",
+		"(If I did, I must have written the password down somewhere around here.)"
+	],
+	"pc_tower": [
+		"(The tower is whirring like it's about to take off.)",
+		"(I really need to clean the dust out of it.)"
+	],
+	"desk_stuff": [
+		"(Empty energy drink cans, a sketchbook and three half-finished fan comics.)",
+		"(Productive week.)"
+	],
+	"shelf": [
+		"(My shelf. Manga, artbooks, and the limited edition Misaki figure.)",
+		"(Don't look at the bottom row.)"
+	],
+	"nightstand": [
+		"(A photo from the class trip. Everyone is squinting at the sun.)",
+		"(And a pile of charging cables. None of them fit my phone.)"
+	],
+	"bed": [
+		"(Unmade. As always.)",
+		"(It's not like anyone's coming over.)"
+	],
+	"poster": [
+		"(Misaki, Magical Detective. Season 2 was a masterpiece, I don't care what anyone says.)",
+		"(The corner got ripped when I moved in. I keep meaning to fix it.)"
+	],
+	"poster_note": [
+		"(The ripped corner... there's something tucked behind the poster.)",
+		"(A sticky note. In my handwriting.)",
+		"(\"apocapedia - user: sana, pass: venus.\")",
+		"(So I really did make an account. When?)"
+	],
+	"poster_after": [
+		"(Misaki, Magical Detective. She'd have figured this Apocapedia thing out by now.)"
 	]
 }

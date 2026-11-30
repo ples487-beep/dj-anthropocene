@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://bmrb1kxaenuem" path="res://assets/desktop.png" id="8_view"]
 [ext_resource type="Script" uid="uid://cil4qjyoc5vu8" path="res://story/act_1.gd" id="9_act1"]
 [ext_resource type="PackedScene" uid="uid://dfcs3j2katsj" path="res://newroom.tscn" id="9_lbx1e"]
+[ext_resource type="Script" path="res://story/opening.gd" id="10_opening"]
+[ext_resource type="PackedScene" path="res://room/bedroom_props.tscn" id="11_props"]
+[ext_resource type="Script" path="res://camera/follow_shot.gd" id="12_follow"]
+[ext_resource type="Shader" path="res://fx/psx.gdshader" id="13_psx"]
+[ext_resource type="Script" path="res://story/flag_visibility.gd" id="16_flagvis"]
+[ext_resource type="Shader" path="res://fx/placeholder.gdshader" id="17_placeholder"]
 
 [sub_resource type="StandardMaterial3D" id="Material_wall"]
 albedo_color = Color(0.38, 0.43, 0.46, 1)
@@ -29,10 +35,52 @@ size = Vector3(1.9307861, 2.102832, 2.4661713)
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
-background_color = Color(0.08356353, 0.10576712, 0.13536882, 1)
+background_color = Color(0.05, 0.055, 0.07, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.18424818, 0.22383028, 0.28979307, 1)
-ambient_light_energy = 1.5
+ambient_light_color = Color(0.74, 0.75, 0.8, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+tonemap_exposure = 0.9
+fog_enabled = true
+fog_light_color = Color(0.1, 0.11, 0.13, 1)
+fog_density = 0.025
+
+[sub_resource type="BoxShape3D" id="BoxShape_PcTower"]
+size = Vector3(1.4, 1.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_DeskStuff"]
+size = Vector3(1.2, 1.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_Shelf"]
+size = Vector3(1.4, 1.6, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_Nightstand"]
+size = Vector3(1.0, 1.6, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape_Bed"]
+size = Vector3(1.0, 1.6, 1.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_psx"]
+shader = ExtResource("13_psx")
+
+[sub_resource type="ShaderMaterial" id="Material_poster"]
+shader = ExtResource("17_placeholder")
+shader_parameter/cells = Vector2(6, 8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_poster"]
+material = SubResource("Material_poster")
+size = Vector2(0.75, 1)
+
+[sub_resource type="ShaderMaterial" id="Material_note"]
+shader = ExtResource("17_placeholder")
+shader_parameter/cells = Vector2(4, 3)
+
+[sub_resource type="QuadMesh" id="QuadMesh_note"]
+material = SubResource("Material_note")
+size = Vector2(0.24, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape_PosterZone"]
+size = Vector3(1.0, 1.6, 1.8)
 
 [node name="Room" type="Node3D" unique_id=602109297]
 
@@ -102,9 +150,10 @@ default_shot = NodePath("../Shots/Default")
 
 [node name="Default" type="Camera3D" parent="Shots" unique_id=1682175057]
 transform = Transform3D(-1, -1.5180806e-08, 8.609462e-08, 0, 0.9848078, 0.1736482, -8.742277e-08, 0.1736482, -0.9848078, 0.9222574, 1.4276745, -1.0718937)
-fov = 70.0
+fov = 65.0
 far = 50.0
-script = ExtResource("5_shot")
+script = ExtResource("12_follow")
+pan_degrees = Vector2(3, 2)
 
 [node name="Window" type="Camera3D" parent="Shots" unique_id=2009866999]
 transform = Transform3D(-0.9998995, 0.0014447034, 0.014110409, 0.0014162674, 0.99999696, -0.0020250336, -0.01411329, -0.0020048462, -0.9998985, 1.1940956, 1.802856, 3.6688225)
@@ -112,6 +161,33 @@ fov = 70.0
 far = 50.0
 script = ExtResource("5_shot")
 pan_degrees = Vector2(25, 12)
+blend_time = 0.8
+hide_player = true
+
+[node name="Shelf" type="Camera3D" parent="Shots"]
+transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 2.45, 1.55, 3.78)
+fov = 60.0
+far = 50.0
+script = ExtResource("5_shot")
+pan_degrees = Vector2(20, 12)
+blend_time = 0.8
+hide_player = true
+
+[node name="Nightstand" type="Camera3D" parent="Shots"]
+transform = Transform3D(-1, 0, 0, 0, 0.80505586, 0.593199, 0, 0.593199, -0.80505586, 0.57, 1.4, 2.95)
+fov = 60.0
+far = 50.0
+script = ExtResource("5_shot")
+pan_degrees = Vector2(20, 12)
+blend_time = 0.8
+hide_player = true
+
+[node name="Poster" type="Camera3D" parent="Shots"]
+transform = Transform3D(0, -0.09191693, 0.9957667, 0, 0.9957667, 0.09191693, -1, 0, 0, -0.3, 2, 2.45)
+fov = 55.0
+far = 50.0
+script = ExtResource("5_shot")
+pan_degrees = Vector2(15, 10)
 blend_time = 0.8
 hide_player = true
 
@@ -131,13 +207,122 @@ sets_flag = &"saw_window"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2934785, 0.20483768, 4.2485304)
 shape = SubResource("BoxShape_window_zone")
 
+[node name="PcTower" type="Area3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.0, 2.4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the PC tower"
+hold = false
+sets_flag = &"looked_pc_tower"
+text_key = &"pc_tower"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PcTower"]
+shape = SubResource("BoxShape_PcTower")
+
+[node name="DeskStuff" type="Area3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.0, 2.85)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the desk"
+hold = false
+sets_flag = &"looked_desk_stuff"
+text_key = &"desk_stuff"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/DeskStuff"]
+shape = SubResource("BoxShape_DeskStuff")
+
+[node name="Shelf" type="Area3D" parent="Interactables" node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.0, 3.78)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the shelf"
+shot = NodePath("../../Shots/Shelf")
+sets_flag = &"looked_shelf"
+text_key = &"shelf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Shelf"]
+shape = SubResource("BoxShape_Shelf")
+
+[node name="Nightstand" type="Area3D" parent="Interactables" node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.0, 3.7)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the nightstand"
+shot = NodePath("../../Shots/Nightstand")
+sets_flag = &"looked_nightstand"
+text_key = &"nightstand"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Nightstand"]
+shape = SubResource("BoxShape_Nightstand")
+
+[node name="Bed" type="Area3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.0, 1.4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the bed"
+hold = false
+sets_flag = &"looked_bed"
+text_key = &"bed"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Bed"]
+shape = SubResource("BoxShape_Bed")
+
+[node name="Poster" type="Area3D" parent="Interactables" node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.0, 3.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the poster"
+shot = NodePath("../../Shots/Poster")
+hidden_by_flag = &"need_credentials"
+text_key = &"poster"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Poster"]
+shape = SubResource("BoxShape_PosterZone")
+
+[node name="PosterNote" type="Area3D" parent="Interactables" node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.0, 3.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the poster"
+shot = NodePath("../../Shots/Poster")
+requires_flag = &"need_credentials"
+hidden_by_flag = &"found_credentials"
+sets_flag = &"found_credentials"
+gives_item = &"credentials"
+text_key = &"poster_note"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PosterNote"]
+shape = SubResource("BoxShape_PosterZone")
+
+[node name="PosterAfter" type="Area3D" parent="Interactables" node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.0, 3.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the poster"
+shot = NodePath("../../Shots/Poster")
+requires_flag = &"found_credentials"
+text_key = &"poster_after"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PosterAfter"]
+shape = SubResource("BoxShape_PosterZone")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1196568483]
 environment = SubResource("Environment_room")
 
 [node name="Player" parent="." unique_id=528594453 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.8)
 
-[node name="Computer" parent="." unique_id=16677774 instance=ExtResource("3_pc")]
+[node name="Computer" parent="." unique_id=16677774 node_paths=PackedStringArray("screen_mesh") instance=ExtResource("3_pc")]
+screen_mesh = NodePath("../BedroomProps/Monitor/pc_monitor_mp_1/pc_monitor_mp_1_screen")
+screen_surface = 1
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.1703131, -0.9692273, 2.281045)
 
 [node name="InteractionPrompt" type="CanvasLayer" parent="." unique_id=940018026]
@@ -151,25 +336,70 @@ pc_shot = NodePath("../Computer/Shot")
 [node name="quarto" parent="." unique_id=671352920 instance=ExtResource("9_lbx1e")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.004730344, -0.0042688847, 0.93061584)
 
-[node name="WindowTavernFrame" parent="quarto" index="17" unique_id=1546190743]
+[node name="WindowTavernFrame" parent="quarto" index="0" unique_id=1546190743]
 transform = Transform3D(-6.41299, 7.600869e-07, 6.8567374e-07, -1.0448089e-06, 0, -4.208635, -1.0448089e-06, -4.6653795, 1.11710446e-13, 4.6210957, 7.2669935, 14.042673)
 
 [node name="buraco janela" parent="quarto/paredes2/parede_janela" parent_id_path=PackedInt32Array(671352920, 1549973969) index="0" unique_id=150485568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38033724, -1.9163666, -0.0005874634)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="quarto" unique_id=1670734848]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 12.289858, 5.2283673, 3.195346)
-light_color = Color(0.8191036, 0.9969807, 0.9999997, 1)
-light_energy = 0.103
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="quarto" unique_id=217997788]
 transform = Transform3D(4, 0, 0, 0, 3.9661744, 0.51909554, 0, -0.51909554, 3.9661744, 4.7882643, 6.8223715, 18.824251)
 light_color = Color(0.9030331, 0.99999994, 0.9999506, 1)
-light_energy = 1.748
-light_indirect_energy = 6.533
+light_energy = 1.2
 shadow_enabled = true
-shadow_bias = 7.857
-shadow_normal_bias = 1.252
+directional_shadow_mode = 0
+directional_shadow_max_distance = 15.0
 
 [editable path="Computer"]
 [editable path="quarto"]
+
+[node name="PlayerStart" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.18, 1.97)
+
+[node name="Opening" type="Node" parent="." node_paths=PackedStringArray("computer", "pc_shot", "player_start")]
+script = ExtResource("10_opening")
+computer = NodePath("../Computer")
+pc_shot = NodePath("../Computer/Shot")
+player_start = NodePath("../PlayerStart")
+
+[node name="BedroomProps" parent="." instance=ExtResource("11_props")]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="CeilingLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 4.1, 0.9)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.6
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="MonitorGlow" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.35, 1.66)
+light_color = Color(0.6, 0.8, 1, 1)
+light_energy = 0.6
+omni_range = 2.2
+
+[node name="PsxFilter" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Screen" type="ColorRect" parent="PsxFilter"]
+material = SubResource("ShaderMaterial_psx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WallPoster" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.594, 2.2, 2.6)
+mesh = SubResource("QuadMesh_poster")
+
+[node name="CredentialsNote" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, -1.592, 1.86, 2.18)
+mesh = SubResource("QuadMesh_note")
+
+[node name="CredentialsNoteVisibility" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("16_flagvis")
+target = NodePath("../CredentialsNote")
+flag = &"found_credentials"

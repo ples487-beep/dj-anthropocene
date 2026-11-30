@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="apocapedia"
-run/main_scene="res://room/room.tscn"
+run/main_scene="res://menu/menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
@@ -28,6 +28,7 @@ Settings="*res://settings/settings.gd"
 Audio="*res://audio/audio.gd"
 Chat="*res://chat/chat.gd"
 Save="*res://save/save.gd"
+Pause="*res://menu/pause.gd"
 
 [display]
 
@@ -49,6 +50,7 @@ folder_colors={
 "res://fx/": "gray",
 "res://interaction/": "orange",
 "res://items/": "orange",
+"res://menu/": "purple",
 "res://player/": "blue",
 "res://room/": "yellow",
 "res://save/": "red",
@@ -107,3 +109,5 @@ common/enable_object_picking=false
 rendering_device/vsync/frame_queue_size=1
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+lights_and_shadows/directional_shadow/size=2048
+scaling_3d/scale=0.5

@@ -5,6 +5,8 @@ signal loaded
 
 const PATH := "user://save.json"
 const VERSION := 1
+const DEFAULT_SCENE := "res://room/room.tscn"
+const MENU_SCENE := "res://menu/menu.tscn"
 
 var autosave: bool = true
 
@@ -24,9 +26,12 @@ func has_save() -> bool:
 
 
 func save_game() -> void:
+	var scene := Scenes.current_path()
+	if scene.is_empty() or scene == MENU_SCENE:
+		return
 	var data := {
 		"version": VERSION,
-		"scene": Scenes.current_path(),
+		"scene": scene,
 		"story": Story.to_dict(),
 		"items": Items.to_list(),
 		"chat": Chat.to_dict(),
@@ -51,9 +56,11 @@ func load_game() -> bool:
 	Items.from_list(data.get("items", []))
 	Chat.from_dict(data.get("chat", {}))
 	var scene: String = data.get("scene", "")
-	if not scene.is_empty():
-		await Scenes.change_to(scene)
+	if scene.is_empty() or scene == MENU_SCENE or not ResourceLoader.exists(scene):
+		scene = DEFAULT_SCENE
+	await Scenes.change_to(scene)
 	_loading = false
+	save_game()
 	loaded.emit()
 	return true
 

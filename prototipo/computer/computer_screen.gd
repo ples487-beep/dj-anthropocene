@@ -4,7 +4,7 @@ extends CanvasLayer
 signal closed
 
 const MARGIN := 40
-const RESOLUTION := Vector2i(1280, 720)
+const RESOLUTION := Vector2i(1024, 808)
 
 var viewport: SubViewport
 

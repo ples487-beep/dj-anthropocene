@@ -37,9 +37,7 @@ func _init() -> void:
 func _ready() -> void:
 	Chat.message_added.connect(_on_message_added)
 	Chat.typing_changed.connect(_on_typing_changed)
-	visibility_changed.connect(_read_if_visible)
 	_refresh_contacts()
-	_read_if_visible()
 
 
 func select(contact: String) -> void:
@@ -82,9 +80,14 @@ func _escape(text: String) -> String:
 	return text.replace("[", "[lb]")
 
 
-func _read_if_visible() -> void:
-	if is_visible_in_tree():
+func _process(_delta: float) -> void:
+	if Chat.unread > 0 and is_visible_in_tree() and _being_watched():
 		Chat.mark_read()
+
+
+func _being_watched() -> bool:
+	var computer := get_tree().get_first_node_in_group(&"computer") as Computer
+	return computer == null or computer.is_screen_open()
 
 
 func _on_message_added(contact: String, message: Dictionary) -> void:
@@ -92,7 +95,6 @@ func _on_message_added(contact: String, message: Dictionary) -> void:
 		_refresh_contacts()
 	if contact == _contact:
 		_log.append_text(_format(message, Chat.history(contact).size() - 1))
-	_read_if_visible()
 
 
 func _on_typing_changed(contact: String, typing: bool) -> void:

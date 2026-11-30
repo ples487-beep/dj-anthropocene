@@ -1,10 +1,14 @@
 class_name Computer
 extends StaticBody3D
 
+signal screen_closed
+
 const DESKTOP_SCENE := preload("res://desktop.tscn")
 
 @export var url: String = "res://sites/apocapedia/apocapedia/login.html"
 @export var power_on_prompt: String = "Turn on computer"
+@export var screen_mesh: MeshInstance3D
+@export var screen_surface: int = 0
 
 var powered: bool = true
 var desktop: Desktop
@@ -30,6 +34,7 @@ func _ready() -> void:
 	_screen = ComputerScreen.new(_viewport)
 	add_child(_screen)
 	_screen.closed.connect(_interactable.disengage)
+	_screen.closed.connect(screen_closed.emit)
 	_interactable.engaged.connect(_on_engaged)
 	_use_prompt = _interactable.prompt
 	_interactable.logged = false  # logged as returnpc/leavepc instead
@@ -37,7 +42,11 @@ func _ready() -> void:
 
 	_monitor = StandardMaterial3D.new()
 	_monitor.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	$Screen.material_override = _monitor
+	if screen_mesh:
+		screen_mesh.set_surface_override_material(screen_surface, _monitor)
+		$Screen.hide()
+	else:
+		$Screen.material_override = _monitor
 	_apply_power()
 
 

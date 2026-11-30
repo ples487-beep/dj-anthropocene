@@ -19,6 +19,9 @@ const APPS: Dictionary[StringName, Dictionary] = {
 
 var browser: CefTexture
 
+var _boot: ColorRect
+var _boot_bar: ProgressBar
+
 var _windows: Dictionary[StringName, Janela] = {}
 var _task_buttons: Dictionary[StringName, Button] = {}
 
@@ -35,6 +38,7 @@ func _ready() -> void:
 	$Icons/Messenger.pressed.connect(open_app.bind(&"messenger"))
 	Chat.unread_changed.connect(_on_unread_changed)
 	_on_unread_changed(Chat.unread)
+	_build_boot_screen()
 
 
 func _process(_delta: float) -> void:
@@ -51,6 +55,43 @@ func _input(event: InputEvent) -> void:
 		if window and window.visible and window.get_global_rect().has_point(event.position):
 			window.move_to_front()
 			return
+
+
+func is_booting() -> bool:
+	return _boot.visible
+
+
+func set_boot_progress(value: float) -> void:
+	_boot_bar.value = clampf(value, 0.0, 1.0)
+	_boot.visible = value < 1.0
+
+
+func _build_boot_screen() -> void:
+	_boot = ColorRect.new()
+	_boot.color = Color(0.02, 0.03, 0.06)
+	_boot.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_boot.hide()
+	add_child(_boot)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_boot.add_child(center)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override(&"separation", 16)
+	center.add_child(column)
+
+	var label := Label.new()
+	label.text = "Starting up..."
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override(&"font_size", 28)
+	column.add_child(label)
+
+	_boot_bar = ProgressBar.new()
+	_boot_bar.max_value = 1.0
+	_boot_bar.show_percentage = false
+	_boot_bar.custom_minimum_size = Vector2(360.0, 14.0)
+	column.add_child(_boot_bar)
 
 
 func open_browser(url: String = "") -> CefTexture:

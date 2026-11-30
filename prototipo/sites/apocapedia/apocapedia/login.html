@@ -49,12 +49,20 @@
     </main>
   </div>
   <script>
+    if (window.game) {
+      window.game.flag("saw_login");
+    }
     document.getElementById("login-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var user = document.getElementById("username").value.trim().toLowerCase();
       var pass = document.getElementById("password").value;
 
-      if (user === "sana" && pass === "venus") {
+      var known = !window.game || window.game.hasItem("credentials");
+
+      if (known && user === "sana" && pass === "venus") {
+        if (window.game) {
+          window.game.flag("logged_in");
+        }
         window.location.href = "index.html";
       } else {
         document.getElementById("login-error").textContent = "Wrong username or password.";
