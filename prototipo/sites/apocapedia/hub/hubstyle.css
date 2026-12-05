@@ -18,7 +18,7 @@ a:hover { color: #e06c00; }
 
 img { max-width: 100%; }
 
-/* caixa principal */
+
 .portal {
   max-width: 820px;
   margin: 0 auto;
@@ -26,7 +26,6 @@ img { max-width: 100%; }
   border: 1px solid #9cb8d4;
 }
 
-/* título = barra azul */
 h1 {
   background: linear-gradient(#8fc3f0, #4a90d9);
   color: #ffffff;
@@ -35,7 +34,6 @@ h1 {
   border-bottom: 1px solid #9cb8d4;
 }
 
-/* títulos de secção */
 h2 {
   background-color: #eef4fb;
   border-top: 1px solid #c9daea;
@@ -46,7 +44,6 @@ h2 {
   margin-top: 16px;
 }
 
-/* featured */
 .featured {
   padding: 12px 16px;
 }
@@ -63,7 +60,6 @@ h2 {
   margin-bottom: 8px;
 }
 
-/* grelha de sites */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, 140px);
@@ -83,7 +79,6 @@ h2 {
   margin-bottom: 4px;
 }
 
-/* webring */
 .webring {
   text-align: center;
   padding: 12px 16px 16px;
