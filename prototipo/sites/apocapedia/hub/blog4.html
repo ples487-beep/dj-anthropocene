@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>late night log</title>
+  <link rel="stylesheet" href="blog4style.css">
+</head>
+<body>
+  <div class="site-frame">
+    <header class="site-header">
+      <p class="header-note">personal weblog // updated whenever</p>
+      <h1>late night log</h1>
+      <p>thoughts from the hours after midnight</p>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#posts">journal</a>
+      <a href="#archive">archive</a>
+    </nav>
+
+    <div class="columns">
+      <main class="posts" id="posts">
+        <article class="post">
+          <header class="post-header">
+            <h2>still awake</h2>
+            <p class="date">11/11/2012 - 12:48 AM</p>
+          </header>
+          <p>The house is quiet, the screen is bright, and I should probably go to sleep.</p>
+          <p>Instead, I made tea and listened to the rain for a while. It is nice when the whole world feels paused.</p>
+        </article>
+        <article class="post">
+          <header class="post-header">
+            <h2>one more song</h2>
+            <p class="date">12/11/2012 - 01:16 AM</p>
+          </header>
+          <p>Made a tiny playlist for walking home after dark. Just a few songs that sound like streetlights and empty roads.</p>
+        </article>
+      </main>
+
+      <aside class="sidebar">
+        <section class="side-card">
+          <h2>the author</h2>
+          <p>Usually awake later than planned.</p>
+          <p class="status">status: listening to music</p>
+        </section>
+        <section class="side-card" id="archive">
+          <h2>archive</h2>
+          <ul>
+            <li><a href="#posts">november 2012</a></li>
+          </ul>
+        </section>
+        <p class="return-link"><a id="back" href="hub.html">return to the hub</a></p>
+      </aside>
+    </div>
+
+    <footer class="site-footer">best read after dark</footer>
+  </div>
+  <script>
+    var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+    document.getElementById("back").href = "hub.html?n=" + (n + 1);
+  </script>
+</body>
+</html>

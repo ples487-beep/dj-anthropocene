@@ -8,38 +8,32 @@
 </head>
 
 <body>
-    <div class="portal">
+<div class="portal">
 
-        <h1>Portal</h1>
+  <h1>Home</h1>
 
-        <h2>Featured</h2>
-        <div class="featured">
-            <a href="home.html">
-                <div class="thumb">[imagem]</div>
-                <strong>Apocapedia</strong>
-                <p>The encyclopedia that dates every world ending scenario</p>
-            </a>
-        </div>
+  <h2>Must visit</h2>
+  <div class="grid">
+    <a class="site" href="blog1.html"><div class="thumb outside"></div><span id="name1">outside logs</span></a>
+    <a class="site" href="blog2.html"><div class="thumb clouds"></div><span id="name2">cloud diary</span></a>
+    <a class="site" href="blog3.html"><div class="thumb forest"></div><span id="name3">small notes</span></a>
+    <a class="site" href="blog4.html"><div class="thumb desktop"></div><span id="name4">late night log</span></a>
+  </div>
 
-        <h2>Sites</h2>
-        <div class="grid">
-            <a href="404.html">
-                <div class="thumb">[imagem]</div>Lakeside Diary
-            </a>
-            <a href="404.html">
-                <div class="thumb">[imagem]</div>Little Garden Notes
-            </a>
-            <a href="404.html">
-                <div class="thumb">[imagem]</div>Site 3
-            </a>
-            <a href="404.html">
-                <div class="thumb">[imagem]</div>Site 4
-            </a>
-        </div>
+  <h2>Webring</h2>
+  <p class="webring"><a href="404.html">← Previous</a> | <a href="404.html">Random</a> | <a href="404.html">Next →</a></p>
 
-        <h2>Webring</h2>
-        <p class="webring"><a href="404.html">← Previous</a> | <a href="404.html">Random</a> | <a href="404.html">Next
-                →</a></p>
-        <p><a href="404.html">← Previous</a> | <a href="404.html">Random</a> | <a href="404.html">Next →</a></p>
-    </div>
+</div>
+<!-- quando visitas e voltas para a o hub alguma coisa freaky muda no site -->
+<script>
+  var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+
+  document.querySelectorAll("a.site").forEach(function (a) {
+    a.href = a.getAttribute("href") + "?n=" + n;
+  });
+
+  if (n === 1) document.getElementById("name1").textContent = "outsideee";
+  if (n === 2) document.getElementById("name2").textContent = '#$#%$#"%$%';
+</script>
+
 </body>

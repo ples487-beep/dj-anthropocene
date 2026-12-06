@@ -824,12 +824,10 @@ transform = Transform3D(0.9829825, 0, 0.6882918, 0, 1.2, 0, -0.6882918, 0, 0.982
 visible = false
 
 [node name="Cactus" parent="." unique_id=693090516 instance=ExtResource("17_sn2tq")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.5, 1.0919995, 2.85)
-visible = false
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.5, 1.0919995, 0.8388829)
 
 [node name="Console" parent="." unique_id=1085872896 instance=ExtResource("18_jy0ld")]
-transform = Transform3D(0.4104242, 0, 1.1276312, 0, 1.2, 0, -1.1276312, 0, 0.4104242, 2.95, 1.0919995, 2.85)
-visible = false
+transform = Transform3D(0.4104242, 0, 1.1276312, 0, 1.2, 0, -1.1276312, 0, 0.4104242, 3.2889495, 0.83467317, 3.4144392)
 
 [node name="BookOnDesk" parent="." unique_id=2044120845 instance=ExtResource("19_wu1my")]
 transform = Transform3D(1.1954337, 0, 0.10458689, 0, 1.2, 0, -0.10458689, 0, 1.1954337, 2.95, 1.0919995, 1.2)
@@ -837,27 +835,21 @@ visible = false
 
 [node name="BookA" parent="." unique_id=1040870889 instance=ExtResource("20_cggdd")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.5, 2.0280004, 3.65)
-visible = false
 
 [node name="BookB" parent="." unique_id=1336746155 instance=ExtResource("21_skyv7")]
 transform = Transform3D(0.249494, 0, -1.1737772, 0, 1.2, 0, 1.1737772, 0, 0.249494, 3.5, 2.0849304, 3.65)
-visible = false
 
 [node name="BookC" parent="." unique_id=129917777 instance=ExtResource("22_o68vt")]
 transform = Transform3D(-0.10458692, 0, -1.1954337, 0, 1.2, 0, 1.1954337, 0, -0.10458692, 3.5, 2.1658602, 3.65)
-visible = false
 
 [node name="VhsTape" parent="." unique_id=186889326 instance=ExtResource("23_ikv8b")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.5, 2.0280004, 3.97)
-visible = false
 
 [node name="VhsTape2" parent="." unique_id=1694987154 instance=ExtResource("23_ikv8b")]
 transform = Transform3D(0.12543412, 0, -1.1934264, 0, 1.2, 0, 1.1934264, 0, 0.12543412, 3.5, 2.0820003, 3.97)
-visible = false
 
 [node name="PhotoFrame" parent="." unique_id=2030269223 instance=ExtResource("24_q8kx5")]
-transform = Transform3D(-1.2, 0, -1.04907336e-07, 0, 1.2, 0, 1.04907336e-07, 0, -1.2, 0.4, 0.76799965, 3.92)
-visible = false
+transform = Transform3D(-1.2, 0, -1.04907336e-07, 0, 1.2, 0, 1.04907336e-07, 0, -1.2, 0.7067528, 0.76799965, 3.835627)
 
 [node name="Phone" parent="." unique_id=767440714 instance=ExtResource("25_4woi4")]
 transform = Transform3D(1.1276312, 0, 0.41042417, 0, 1.2, 0, -0.41042417, 0, 1.1276312, -0.3, 0.74123335, 2)
@@ -980,7 +972,7 @@ material_override = ExtResource("39_7huch")
 mesh = SubResource("ArrayMesh_5ck7x")
 
 [node name="Lamp" type="MeshInstance3D" parent="props antigos" unique_id=1250602484]
-transform = Transform3D(0.40191665, 0, 0, 0, -1.7568334e-08, -0.40191665, 0, 0.40191665, -1.7568334e-08, 24.089323, 2.5462308, 13.386117)
+transform = Transform3D(0.40191665, 0, 0, 0, -1.7568334e-08, -0.40191665, 0, 0.40191665, -1.7568334e-08, 23.156605, 2.5462308, 13.386117)
 material_override = ExtResource("38_qfars")
 mesh = SubResource("ArrayMesh_bwiyw")
 

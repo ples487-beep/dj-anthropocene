@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>outside logs</title>
+    <link rel="stylesheet" href="blog1style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <img class="icon" src="assets/pc.png" alt="">
+        <div class="box">
+            <h1>outside logs</h1>
+            <nav>
+                <a href="#">blog</a>
+                <a href="404.html">???</a>
+                <a href="404.html">about me</a>
+            </nav>
+            <div class="post">
+                <div class="entry">
+                    <p>18/04/2012</p>
+                    <p>today i went outside!</p>
+                    <p>there was a nice breeze :D</p>
+                    <img class="photo" src="assets/entry1.png" alt="A view from outside">
+                </div>
+                <div class="entry">
+                    <p>19/04/2012</p>
+                    <p>today i went to the garden</p>
+                </div>
+                <div class="entry">
+                    <p>20/06/2012</p>
+                    <p>today i went to the garden</p>
+                </div>
+                <div class="entry">
+                    <p>13/08/2012</p>
+                    <p>today i went to the garden</p>
+                </div>
+                <div class="entry">
+                    <p>xx/xx/xxxx</p>
+                    <p>today i went to the garden</p>
+                </div>
+            </div>
+            <p class="counter">visitor no. 0000</p>
+            <p class="next"><a id="back" href="hub.html">««« previous </a></p>
+        </div>
+    </div>
+
+    <script>
+        var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+        document.getElementById("back").href = "hub.html?n=" + (n + 1);
+    </script>
+</body>
+
+</html>

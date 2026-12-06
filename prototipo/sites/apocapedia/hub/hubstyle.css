@@ -77,7 +77,14 @@ h2 {
   background-color: #c9daea;
   border: 1px solid #9cb8d4;
   margin-bottom: 4px;
+  background-position: center;
+  background-size: cover;
 }
+
+.thumb.outside { background-image: url("assets/entry1.png"); }
+.thumb.clouds { background-image: url("assets/clouds.png"); }
+
+
 
 .webring {
   text-align: center;
