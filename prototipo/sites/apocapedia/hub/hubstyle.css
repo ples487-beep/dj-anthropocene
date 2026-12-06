@@ -92,3 +92,8 @@ h2 {
   text-align: center;
   padding: 12px 16px 16px;
 }
+
+[hidden] {
+  display: none !important;
+}
+
