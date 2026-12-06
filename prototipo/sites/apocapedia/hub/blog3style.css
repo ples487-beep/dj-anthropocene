@@ -1,1 +1,77 @@
 
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  background-color: #e8eef4;
+  color: #333;
+  font-family: Tahoma, Geneva, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 30px;
+  border: 1px solid #9cb8d4;
+  background-color: #fff;
+}
+
+h1 {
+  margin: 0 0 4px;
+  color: #365775;
+  font-size: 26px;
+  font-weight: normal;
+}
+
+.intro {
+  margin-top: 0;
+  color: #666;
+}
+
+.links {
+  margin: 20px 0;
+}
+
+a {
+  color: #426d93;
+}
+
+a:hover {
+  color: #234766;
+}
+
+hr {
+  height: 0;
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid #c8d6e3;
+}
+
+h2 {
+  margin-bottom: 4px;
+  color: #365775;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.date {
+  margin-top: 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.signature {
+  color: #777;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 20px;
+  }
+}
