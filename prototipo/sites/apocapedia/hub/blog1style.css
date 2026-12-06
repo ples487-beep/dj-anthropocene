@@ -23,12 +23,33 @@ a {
     padding-top: 28px;
 }
 
-.icon {
+.icon-area {
     position: absolute;
     top: -24px;
     left: -8px;
-    
     width: 56px;
+    height: 56px;
+}
+
+.icon {
+    display: block;
+    width: 56px;
+}
+
+.icon-area::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    opacity: 0;
+    pointer-events: none;
+    background:
+        url("assets/butterfly.gif") top right / 20px auto no-repeat,
+        url("assets/butterfly2.gif") center left / 20px auto no-repeat,
+        url("assets/butterfly.gif") bottom right / 20px auto no-repeat;
+}
+
+.icon-area:hover::after {
+    opacity: 1;
 }
 
 
