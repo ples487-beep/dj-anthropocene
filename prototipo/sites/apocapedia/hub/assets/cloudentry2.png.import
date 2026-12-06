@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gvsrrbl3xwe6"
-path="res://.godot/imported/clouds.png-0b4cb5107090635b7aa738835020106d.ctex"
+uid="uid://6myeypb4ecr4"
+path="res://.godot/imported/cloudentry2.png-8af4661d983aacc6fe60a2936b8d3eea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sites/apocapedia/hub/assets/clouds.png"
-dest_files=["res://.godot/imported/clouds.png-0b4cb5107090635b7aa738835020106d.ctex"]
+source_file="res://sites/apocapedia/hub/assets/cloudentry2.png"
+dest_files=["res://.godot/imported/cloudentry2.png-8af4661d983aacc6fe60a2936b8d3eea.ctex"]
 
 [params]
 

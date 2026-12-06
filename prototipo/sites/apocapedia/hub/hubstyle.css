@@ -81,8 +81,10 @@ h2 {
   background-size: cover;
 }
 
-.thumb.outside { background-image: url("assets/entry1.png"); }
-.thumb.clouds { background-image: url("assets/clouds.png"); }
+.thumb.blog1 { background-image: url("assets/thumb1.png"); }
+.thumb.blog2 { background-image: url("assets/thumb2.png"); }
+.thumb.blog3 { background-image: url("assets/thumb3.png"); }
+.thumb.blog4{ background-image: url("assets/thumb4.png"); }
 
 
 
