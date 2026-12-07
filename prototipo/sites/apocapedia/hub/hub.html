@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Home</title>
+  <link rel="stylesheet" href="hubstyle.css">
+</head>
+
+<body>
+<div class="portal">
+
+  <h1>Home</h1>
+
+  <h2>Must visit</h2>
+  <div class="grid">
+    <a class="site" href="blog1.html"><div class="thumb blog1"></div><span id="name1">outside logs</span></a>
+    <a class="site" href="blog2.html"><div class="thumb blog2"></div><span id="name2">cloud diary</span></a>
+    <a class="site" href="blog3.html"><div class="thumb blog3"></div><span id="name3">small notes</span></a>
+    <a class="site" href="blog4.html"><div class="thumb blog4"></div><span id="name4">late night log</span></a>
+    <a id="apoc" href="../apocapedia_reveal/index.html" hidden><div class="thumb apoc"></div>Recently visited</a>
+  </div>
+
+  <h2>Webring</h2>
+  <p class="webring"><a href="404.html">← Previous</a> | <a href="404.html">Random</a> | <a href="404.html">Next →</a></p>
+
+</div>
+<!-- quando visitas e voltas para a o hub alguma coisa freaky muda no site, 
+  depois de visitares duas paginas o link da apocapedia aparece, tho se achares melhor ela pode so carregar isso das mensagens-->
+<script>
+  var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+
+  document.querySelectorAll("a.site").forEach(function (a) {
+    a.href = a.getAttribute("href") + "?n=" + n;
+  });
+
+  if (n === 1) document.getElementById("name1").textContent = "outsideee";
+  if (n === 2) document.getElementById("name2").textContent = '#$#%$#"%$%';
+  if (window.game) {
+    if (n >= 2) window.game.flag("explored_hub");
+    window.game.on("state", function () {
+      if (window.game.has("misaki_day2_done")) document.getElementById("apoc").hidden = false;
+    });
+  } else if (n >= 2) {
+    document.getElementById("apoc").hidden = false;
+  }
+</script>
+
+</body>
+</html>

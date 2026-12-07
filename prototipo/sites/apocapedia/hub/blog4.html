@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>late night log</title>
+  <link rel="stylesheet" href="blog4style.css">
+</head>
+<body>
+  <div class="site-frame">
+    <img class="moon" src="assets/moon.gif" alt="">
+    <header class="site-header">
+      <h1>late night log</h1>
+      <p>my thoughts after midnight :O</p>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#posts">journal</a>
+      <a href="#archive">archive</a>
+    </nav>
+
+    <div class="columns">
+      <main class="posts" id="posts">
+        <article class="post">
+          <header class="post-header">
+            <h2>still awake</h2>
+            <p class="date">11/11/2010 - 12:48 am</p>
+          </header>
+          <p>ok!!! its like 1am and im still up lol. i have a test tmrw and mom keeps yelling at me to turn the screen off... anyway :PPPP</p>
+
+        </article>
+        <article class="post">
+          <header class="post-header">
+            <h2>one more song</h2>
+            <p class="date">12/11/2010 - 01:16 am</p>
+          </header>
+          <p>made a new playlist for the walk home lol. only 6 songs so far. ur welcome xD</p>
+        </article>
+      </main>
+
+      <aside class="sidebar">
+        <section class="side-card">
+          <h2>the author</h2>
+          <p>i stay up too late. its a problem. whatever...</p>
+          <p class="status">status: listening to (nothing)</p>
+        </section>
+        <section class="side-card" id="archive">
+          <h2>archive</h2>
+          <ul>
+            <li><a href="#posts">november 2010</a></li>
+          </ul>
+        </section>
+        <p class="return-link"><a id="back" href="hub.html">return to the hub</a></p>
+      </aside>
+    </div>
+
+    <footer class="site-footer">best read after dark</footer>
+  </div>
+  <img class="stars-below" src="assets/stars3.gif" alt="">
+  <script>
+    var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+    document.getElementById("back").href = "hub.html?n=" + (n + 1);
+  </script>
+</body>
+</html>

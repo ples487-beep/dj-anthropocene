@@ -9,6 +9,7 @@ const BROWSER := &"browser"
 const BROWSER_SIZE := Vector2(940.0, 560.0)
 const APP_SIZE := Vector2(420.0, 300.0)
 const CASCADE := Vector2(28.0, 28.0)
+const DATES: Dictionary[int, String] = {1: "12/05/2029", 2: "13/05/2029"}
 const APPS: Dictionary[StringName, Dictionary] = {
 	&"my_pc": {"title": "My pc", "items": ["Local Disk (C:)", "Documents", "Downloads", "Pictures"]},
 	&"trash": {"title": "Trash", "items": ["The trash is empty."]},
@@ -42,7 +43,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	_clock.text = Time.get_time_string_from_system().left(5)
+	_clock.text = "%s   %s" % [Time.get_time_string_from_system().left(5), DATES.get(Story.act, DATES[2])]
 	if _windows.has(BROWSER):
 		_windows[BROWSER].closable = not Web.close_locked
 

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>small notes</title>
+  <link rel="stylesheet" href="blog3style.css">
+</head>
+<body>
+  <div class="page">
+    <h1>small notes</h1>
+    <p class="intro">hi!! this is my little page for stuff i wanna remember :)</p>
+    <p class="links"><a href="#quiet">a quiet afternoon</a> | <a href="#rainy">rainy day</a> | <a href="#stars">stars</a></p>
+
+    <hr>
+
+    <h2 id="quiet">a quiet afternoon</h2>
+    <p class="date">06/05/2010</p>
+    <p>found a paper star between the pages of my old book today. no idea who made it lol. keeping it on my desk</p>
+    <p class="signature">- small notes</p>
+
+    <hr>
+
+    <h2 id="rainy">rainy day</h2>
+    <p class="date">08/05/2010</p>
+    <p>it rained all day so i stayed in and watched the drops on the window. so bored. also found another star on my desk?? i didnt put it there. weird xD</p>
+    <p class="signature">- small notes</p>
+
+    <hr>
+
+    <h2 id="stars">stars</h2>
+    <p class="date">11/05/2010</p>
+    <p>ok so theres a lot of stars on my desk now. mom says she didnt touch them. i stopped counting... whatever, theyre kinda cute :)</p>
+    <p class="signature">- sana</p>
+
+    <hr>
+
+    <p>thanks for visiting! <a id="back" href="hub.html">back to the hub</a></p>
+  </div>
+  <script>
+    var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+    document.getElementById("back").href = "hub.html?n=" + (n + 1);
+  </script>
+</body>
+</html>

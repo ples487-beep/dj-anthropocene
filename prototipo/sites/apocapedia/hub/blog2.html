@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>cloud diary</title>
+    <link rel="stylesheet" href="blog2style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header>
+            <h1>cloud diary</h1>
+            <p>things i saw in the sky</p>
+        </header>
+
+        <div class="cols grelha">
+            <aside>
+                <p class="side-title">menu</p>
+                <nav class="nav-inline">
+                    <a href="#posts">posts</a>
+                    <a href="404.html">cloud types</a>
+                    <a href="404.html">about</a>
+                </nav>
+
+                <p class="counter">visitors: 000013</p>
+                <a id="back" href="hub.html">return to hub</a>
+                <img class="sidebar-cloud" src="assets/cloud5.gif" alt="">
+            </aside>
+
+            <main id="posts">
+                <article class="entry">
+                    <h2>Weird cloud </h2>
+                    <p class="date">18/2/2010</p>
+                    <p>i saw a very weird cloud it kinda looks like a person</p>
+                </article>
+                <img class="entry-image" src="assets/cloudentry1.png" alt="A small cloud in the sky">
+
+                <article class="entry">
+                    <h2>Clear skies</h2>
+                    <p class="date">15/6/2010</p>
+                    <p>today the sky was clear</p>
+                    <img class="entry-image" src="assets/cloudentry2.png" alt="clear sky">
+                </article>
+
+                <article class="entry">
+                    <h2>cloudy sky</h2>
+                    <p class="date">16/6/2010</p>
+                    <p>the sky was all yellow and it was beautiful</p>
+                    <img class="entry-image" src="assets/cloudentry3.png" alt="clear sky">
+                </article>
+
+                <article class="entry">
+                    <h2>same cloud as yesterday</h2>
+                    <p class="date">17/6/2010</p>
+                    <p>the sky was all yellow and it was beautiful</p>
+                    <img class="entry-image" src="assets/cloudentry4.png" alt="clear sky">
+                </article>
+
+                <article class="entry">
+                    <h2>same cloud as yesterday</h2>
+                    <p class="date">18/6/2010</p>
+                    <p>the sky was all yellow and it was beautiful</p>
+                    <img class="entry-image" src="assets/cloudentry4.png" alt="clear sky">
+                </article>
+
+                <article class="entry">
+                    <h2>same cloud as yesterday</h2>
+                    <p class="date">19/6/2010</p>
+                    <p>the sky was all yellow and it was beautiful</p>
+                    <img class="entry-image" src="assets/cloudentry4.png" alt="clear sky">
+                </article>
+
+                <article class="entry">
+                    <h2>same cloud as yesterday</h2>
+                    <p class="date">20/6/2010</p>
+                    <p>the sky was all yellow and it was beautiful</p>
+                    <img class="entry-image" src="assets/cloudentry4.png" alt="clear sky">
+                </article>
+            </main>
+        </div>
+
+    </div>
+
+    <script>
+        var n = parseInt(new URLSearchParams(location.search).get("n") || "0");
+        document.getElementById("back").href = "hub.html?n=" + (n + 1);
+    </script>
+</body>
+
+</html>

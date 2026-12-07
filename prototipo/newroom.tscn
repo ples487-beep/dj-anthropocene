@@ -1,9 +1,6 @@
 [gd_scene format=4 uid="uid://dfcs3j2katsj"]
 
-[ext_resource type="Material" path="res://materials/mat_branco.tres" id="2_357gm"]
-[ext_resource type="Material" path="res://materials/mat_parede.tres" id="3_parede"]
-[ext_resource type="Material" path="res://materials/mat_chao.tres" id="4_chao"]
-[ext_resource type="Material" path="res://materials/mat_teto.tres" id="5_teto"]
+[ext_resource type="Material" uid="uid://q7jtum7cbbs6" path="res://materials/flat/mat_madeira_clara.tres" id="1_xdf0t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0exe"]
 resource_name = "Material.017"
@@ -41,6 +38,18 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jb8i8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oerp8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k1c3w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sauwg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aq604"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upqhl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj330"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtlyn"]
 resource_name = "Material"
@@ -84,15 +93,15 @@ shadow_mesh = SubResource("ArrayMesh_b33fg")
 [node name="WindowTavernFrame" type="MeshInstance3D" parent="." unique_id=1546190743]
 transform = Transform3D(-6.41299, 7.600869e-07, 6.8567374e-07, -1.0448089e-06, 0, -4.208635, -1.0448089e-06, -4.6653795, 1.11710446e-13, 4.6210957, 9.23175, 14.042674)
 mesh = SubResource("ArrayMesh_hds7k")
-surface_material_override/0 = ExtResource("2_357gm")
+surface_material_override/0 = ExtResource("1_xdf0t")
 
 [node name="paredes2" type="CSGCombiner3D" parent="." unique_id=418807656]
 use_collision = true
 
 [node name="parede_janela" type="CSGBox3D" parent="paredes2" unique_id=1549973969]
-material = ExtResource("3_parede")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2013855, 9.072186, 14.047334)
 size = Vector3(21.677612, 18.549316, 0.4094696)
+material = SubResource("StandardMaterial3D_oerp8")
 
 [node name="buraco janela" type="CSGBox3D" parent="paredes2/parede_janela" unique_id=150485568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38033724, 0.025951385, -0.0005874634)
@@ -100,27 +109,27 @@ operation = 2
 size = Vector3(6.408966, 4.7552567, 1)
 
 [node name="parede_direita" type="CSGBox3D" parent="paredes2" unique_id=1956528536]
-material = ExtResource("3_parede")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.630835, 8.931623, -1.0332112)
 size = Vector3(0.48876953, 19.066895, 30.89135)
+material = SubResource("StandardMaterial3D_k1c3w")
 
 [node name="parede_esquerda" type="CSGBox3D" parent="paredes2" unique_id=1322146701]
-material = ExtResource("3_parede")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.09691, 8.55427, -0.9621973)
 size = Vector3(0.48876953, 19.066895, 30.817253)
+material = SubResource("StandardMaterial3D_sauwg")
 
 [node name="parede_tras" type="CSGBox3D" parent="paredes2" unique_id=474784434]
-material = ExtResource("3_parede")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2305446, 8.922824, -16.139128)
 size = Vector3(22.921349, 18.549316, 0.4094696)
+material = SubResource("StandardMaterial3D_aq604")
 
 [node name="chao_novo" type="CSGBox3D" parent="paredes2" unique_id=181841368]
-material = ExtResource("4_chao")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.286152, -0.24633789, -0.49092102)
 use_collision = true
 size = Vector3(23.861702, 0.5073242, 32.13449)
+material = SubResource("StandardMaterial3D_upqhl")
 
 [node name="teto" type="MeshInstance3D" parent="paredes2" unique_id=481782531]
 transform = Transform3D(14.795013, 5.371445e-05, 1.9333484e-08, -0.00079470605, 1, 0.00071986153, 1.9217849e-08, -4.8364673e-05, 14.884036, 0.008206205, 18.25173, 0.08341104)
-material_override = ExtResource("5_teto")
+material_override = SubResource("StandardMaterial3D_dj330")
 mesh = SubResource("ArrayMesh_vgmfx")

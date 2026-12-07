@@ -1,0 +1,85 @@
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, Geneva, sans-serif;
+  font-size: 13px;
+  background: url("assets/clouds4.gif") center / cover no-repeat;
+}
+
+h1{
+    font-size:26px;
+    font-weight:normal;
+    margin-bottom:4px;
+}
+
+.entry h2 {
+    font-size:18px;
+    font-weight:normal;
+    margin-bottom:4px;
+}
+
+
+.grelha {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.grelha > * {
+  box-sizing: border-box;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid #9cb8d4;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.80);
+}
+
+.grelha > aside {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-cloud {
+  width: 100%;
+  margin-top: auto;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 720px;
+  height: 460px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.entry{
+    margin-bottom:24px;
+}
+
+.entry:last-child{
+    margin-bottom:0px;
+}
+
+.entry-image {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin-bottom: 24px;
+}

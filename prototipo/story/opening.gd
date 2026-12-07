@@ -22,6 +22,7 @@ func _run() -> void:
 	if not Story.has_flag(&"pc_booted"):
 		await Cutscene.play(_intro)
 		await _boot()
+		await _wait_for_room()
 		await Cutscene.play(_booted)
 	else:
 		computer.desktop.open_app(&"messenger")
@@ -76,6 +77,11 @@ func _need_login() -> void:
 	await Cutscene.lines(GameData.text(&"opening_need_login"))
 	Story.set_flag(&"need_credentials")
 	Story.set_flag(&"opening_done")
+
+
+func _wait_for_room() -> void:
+	while Dialogue.is_active() or (Interactable.current and Interactable.current.get_parent() != computer):
+		await get_tree().process_frame
 
 
 func _looked_count() -> int:
