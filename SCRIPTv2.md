@@ -1,17 +1,17 @@
-GAME SCRIPT  
+# GAME SCRIPT  
+
 *Blue are sanas thoughts*
 
-»»MENU SCREEN
+## MENU SCREEN
+- »NEW GAME   
+- »CONTINUE  
+- »OPTIONS
 
-»NEW GAME   
-»CONTINUE  
-»OPTIONS
+## First Section  
 
-»NEW GAME  
-
-First section  
 Loading screen cutscene  
-Game cuts to a girl sitting down. (cg maybe?) She’s by her computer, waiting with a bored expression as it's loading to turn on. The player can look around the girls desk while waiting, and flavoured text describes the items laying around. When it finally turns on, the player can see her DESKTOP( clean , with a browser, games and folders with weird artwork.) and a MESSAGING APP opens. There are a few missed messages from one of her few contacts in the app.
+Game cuts to a girl sitting down. (cg maybe?) She’s by her computer, waiting with a bored expression as it's loading to turn on.
+The player can look around the girls desk while waiting, and flavoured text describes the items laying around. When it finally turns on, the player can see her DESKTOP( clean , with a browser, games and folders with weird artwork.) and a MESSAGING APP opens. There are a few missed messages from one of her few contacts in the app.
 
 MISAKIFAN98- You don’t even get itt, ofc ritsu is better than izumi theyre not even on the same level LOL.  
 MISAKIFAN98- Btw, unrelated but i was doing my daily livejournal check on MISAKINATION .  
@@ -28,10 +28,10 @@ The player exits the computer screen. She finds a book with a butterfly on its c
 
 There’s a bunch of articles documenting world ending scenarios bordering on conspiracy theories and weird creepypastas, ones that stand out are:
 
- **“The Venus Scenario”** \- the earth’s surface becomes a hot and dry wasteland full of gas   
-**“Flesh Shower”** \- It rained organic matter for weeks, some days before the incident, a small percentage of the world’s population vanished.  
-**“Solar Flare of 2036”** \- a giant burst of the sun’s radiation hit earth and made every electronic device unusable and the weather unstable, earth’s civilization collapsed shortly after.  
-**“Sea of Metal”** \- 
+- **“The Venus Scenario”** \- the earth’s surface becomes a hot and dry wasteland full of gas   
+- **“Flesh Shower”** \- It rained organic matter for weeks, some days before the incident, a small percentage of the world’s population vanished.  
+- **“Solar Flare of 2036”** \- a giant burst of the sun’s radiation hit earth and made every electronic device unusable and the weather unstable, earth’s civilization collapsed shortly after.  
+- **“Sea of Metal”** \- 
 
 The player checks the featured page about the “Venus Scenario” there isn't a lot written, everything being very vague.  
 *So vague…*  

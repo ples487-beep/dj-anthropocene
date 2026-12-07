@@ -1,0 +1,7 @@
+- "I need help" page
+- "I forgot my password" page
+- "I must have written the password down somewhere around here" 
+- Messages inside the computer.
+- "hmm a username and a password" is a bit on the nose, makes the player feel handholded
+- No maximize button on windows.
+- Venus scenario page is quite short.
