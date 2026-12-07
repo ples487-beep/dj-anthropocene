@@ -36,7 +36,14 @@
 
   if (n === 1) document.getElementById("name1").textContent = "outsideee";
   if (n === 2) document.getElementById("name2").textContent = '#$#%$#"%$%';
-  if (n >= 2) document.getElementById("apoc").hidden = false;
+  if (window.game) {
+    if (n >= 2) window.game.flag("explored_hub");
+    window.game.on("state", function () {
+      if (window.game.has("misaki_day2_done")) document.getElementById("apoc").hidden = false;
+    });
+  } else if (n >= 2) {
+    document.getElementById("apoc").hidden = false;
+  }
 </script>
 
 </body>

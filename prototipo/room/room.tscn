@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://d3dlf6uv0vu8s" path="res://interaction/interactable.gd" id="6_interactable"]
 [ext_resource type="Script" uid="uid://c3y4qh6vct45x" path="res://interaction/interaction_prompt.gd" id="7_prompt"]
 [ext_resource type="Script" uid="uid://cil4qjyoc5vu8" path="res://story/act_1.gd" id="9_act1"]
+[ext_resource type="Script" uid="uid://bevt4dfllo6b1" path="res://story/act_2.gd" id="9_act2"]
 [ext_resource type="PackedScene" uid="uid://dfcs3j2katsj" path="res://newroom.tscn" id="9_lbx1e"]
 [ext_resource type="Script" uid="uid://dyfooonemn6hx" path="res://story/opening.gd" id="10_opening"]
 [ext_resource type="Material" uid="uid://b22hkscvqqagd" path="res://materials/flat/mat_paredes.tres" id="11_ew6p8"]
@@ -16,8 +17,11 @@
 [ext_resource type="Material" uid="uid://bln6fxdhgmbg5" path="res://materials/flat/mat_chaot2.tres" id="12_hhhe8"]
 [ext_resource type="Material" uid="uid://q7jtum7cbbs6" path="res://materials/flat/mat_madeira_clara.tres" id="12_ylgym"]
 [ext_resource type="Shader" uid="uid://d4chje72xdmjx" path="res://fx/psx.gdshader" id="13_psx"]
-[ext_resource type="Script" uid="uid://druga5n7w81p0" path="res://story/flag_visibility.gd" id="16_flagvis"]
-[ext_resource type="Shader" uid="uid://c76cfiuohkd7g" path="res://fx/placeholder.gdshader" id="17_placeholder"]
+[ext_resource type="Script" uid="uid://c6encepucnprl" path="res://story/flag_texture.gd" id="18_flagtex"]
+[ext_resource type="Texture2D" uid="uid://c6whhppqw31qf" path="res://assets/poster_pre_puzzle.webp" id="19_poster_pre"]
+[ext_resource type="Texture2D" uid="uid://eysnobk3fh3s" path="res://assets/poster_puzzle.webp" id="20_poster_puzzle"]
+[ext_resource type="Texture2D" uid="uid://6sqepprv0myn" path="res://assets/poster_pos_puzzle.webp" id="21_poster_pos"]
+[ext_resource type="Texture2D" uid="uid://dvitgcrlqjxx6" path="res://assets/livros.webp" id="22_livros"]
 
 [sub_resource type="StandardMaterial3D" id="Material_wall"]
 albedo_color = Color(0.38, 0.43, 0.46, 1)
@@ -80,27 +84,20 @@ shader_parameter/rows = 360.0
 shader_parameter/color_levels = 32.0
 shader_parameter/dither = 1.0
 
-[sub_resource type="ShaderMaterial" id="Material_poster"]
-render_priority = 0
-shader = ExtResource("17_placeholder")
-shader_parameter/color_a = Color(0, 0, 0, 1)
-shader_parameter/color_b = Color(0, 1, 1, 1)
-shader_parameter/cells = Vector2(6, 8)
+[sub_resource type="StandardMaterial3D" id="Material_poster"]
+transparency = 1
+albedo_texture = ExtResource("19_poster_pre")
 
 [sub_resource type="QuadMesh" id="QuadMesh_poster"]
-material = SubResource("Material_poster")
-size = Vector2(0.75, 1)
+size = Vector2(1.5, 1.04)
 
-[sub_resource type="ShaderMaterial" id="Material_note"]
-render_priority = 0
-shader = ExtResource("17_placeholder")
-shader_parameter/color_a = Color(0, 0, 0, 1)
-shader_parameter/color_b = Color(0, 1, 1, 1)
-shader_parameter/cells = Vector2(4, 3)
+[sub_resource type="StandardMaterial3D" id="Material_books"]
+transparency = 1
+albedo_texture = ExtResource("22_livros")
 
-[sub_resource type="QuadMesh" id="QuadMesh_note"]
-material = SubResource("Material_note")
-size = Vector2(0.24, 0.18)
+[sub_resource type="QuadMesh" id="QuadMesh_books"]
+material = SubResource("Material_books")
+size = Vector2(0.45, 0.32)
 
 [node name="Room" type="Node3D" unique_id=602109297]
 
@@ -277,10 +274,39 @@ collision_mask = 2
 script = ExtResource("6_interactable")
 prompt = "Look at the shelf"
 shot = NodePath("../../Shots/Shelf")
+hidden_by_flag = &"need_credentials"
 sets_flag = &"looked_shelf"
 text_key = &"shelf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Shelf" unique_id=1929482485]
+shape = SubResource("BoxShape_Shelf")
+
+[node name="ShelfBook" type="Area3D" parent="Interactables" unique_id=510211632 node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1, 3.78)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the shelf"
+shot = NodePath("../../Shots/Shelf")
+requires_flag = &"need_credentials"
+hidden_by_flag = &"found_username"
+sets_flag = &"found_username"
+text_key = &"shelf_book"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/ShelfBook" unique_id=657165028]
+shape = SubResource("BoxShape_Shelf")
+
+[node name="ShelfAfter" type="Area3D" parent="Interactables" unique_id=974456388 node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1, 3.78)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the shelf"
+shot = NodePath("../../Shots/Shelf")
+requires_flag = &"found_username"
+text_key = &"shelf_after"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/ShelfAfter" unique_id=668052890]
 shape = SubResource("BoxShape_Shelf")
 
 [node name="Nightstand" type="Area3D" parent="Interactables" unique_id=2000034852 node_paths=PackedStringArray("shot")]
@@ -330,10 +356,10 @@ script = ExtResource("6_interactable")
 prompt = "Look at the poster"
 shot = NodePath("../../Shots/Poster")
 requires_flag = &"need_credentials"
-hidden_by_flag = &"found_credentials"
-sets_flag = &"found_credentials"
-text_key = &"poster_note"
-gives_item = &"credentials"
+hidden_by_flag = &"found_password"
+sets_flag = &"found_password"
+text_key = &"poster_venus"
+gives_item = &"venus_note"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PosterNote" unique_id=1344403326]
 shape = SubResource("BoxShape_PosterZone")
@@ -345,10 +371,24 @@ collision_mask = 2
 script = ExtResource("6_interactable")
 prompt = "Look at the poster"
 shot = NodePath("../../Shots/Poster")
-requires_flag = &"found_credentials"
+requires_flag = &"found_password"
+hidden_by_flag = &"day_2"
 text_key = &"poster_after"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PosterAfter" unique_id=761878290]
+shape = SubResource("BoxShape_PosterZone")
+
+[node name="PosterDay2" type="Area3D" parent="Interactables" unique_id=1669072278 node_paths=PackedStringArray("shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1, 3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_interactable")
+prompt = "Look at the poster"
+shot = NodePath("../../Shots/Poster")
+requires_flag = &"day_2"
+text_key = &"poster_day2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PosterDay2" unique_id=1345278218]
 shape = SubResource("BoxShape_PosterZone")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1196568483]
@@ -413,6 +453,11 @@ directional_shadow_max_distance = 15.0
 [node name="PlayerStart" type="Marker3D" parent="." unique_id=1582419825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.18, 1.97)
 
+[node name="Act2" type="Node" parent="." unique_id=171932850 node_paths=PackedStringArray("computer", "player_start")]
+script = ExtResource("9_act2")
+computer = NodePath("../Computer")
+player_start = NodePath("../PlayerStart")
+
 [node name="Opening" type="Node" parent="." unique_id=27976947 node_paths=PackedStringArray("computer", "pc_shot", "player_start")]
 script = ExtResource("10_opening")
 computer = NodePath("../Computer")
@@ -444,6 +489,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0029395, 1.9270971, 4.11352
 light_color = Color(0.72156864, 0.8627451, 1, 1)
 
 [node name="PsxFilter" type="CanvasLayer" parent="." unique_id=702874056]
+visible = false
 
 [node name="Screen" type="ColorRect" parent="PsxFilter" unique_id=218949453]
 material = SubResource("ShaderMaterial_psx")
@@ -455,17 +501,20 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="WallPoster" type="MeshInstance3D" parent="." unique_id=1016003037]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.594, 2.2, 2.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.594, 1.9, 2.6)
+material_override = SubResource("Material_poster")
 mesh = SubResource("QuadMesh_poster")
 
-[node name="CredentialsNote" type="MeshInstance3D" parent="." unique_id=464186772]
-transform = Transform3D(0, 0, 1, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, -1.592, 1.86, 2.18)
-mesh = SubResource("QuadMesh_note")
+[node name="ShelfBooks" type="MeshInstance3D" parent="." unique_id=1520846193]
+transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 3, 1.15, 3.78)
+mesh = SubResource("QuadMesh_books")
 
-[node name="CredentialsNoteVisibility" type="Node" parent="." unique_id=1815991165 node_paths=PackedStringArray("target")]
-script = ExtResource("16_flagvis")
-target = NodePath("../CredentialsNote")
-flag = &"found_credentials"
+[node name="WallPosterTexture" type="Node" parent="." unique_id=1730592214 node_paths=PackedStringArray("target")]
+script = ExtResource("18_flagtex")
+target = NodePath("../WallPoster")
+base = ExtResource("19_poster_pre")
+flags = Array[StringName]([&"found_password", &"day_2"])
+textures = Array[Texture2D]([ExtResource("20_poster_puzzle"), ExtResource("21_poster_pos")])
 
 [editable path="Computer"]
 [editable path="quarto"]

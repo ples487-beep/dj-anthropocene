@@ -33,6 +33,8 @@
           <label for="keeplogin">Keep me logged-in</label>
         </div>
 
+        <p class="login-error" id="login-error"></p>
+
         <button type="submit" id="login-button">Log in</button>
 
         <dialog class="box" id="forgot-dialog">
@@ -55,9 +57,9 @@
     document.getElementById("login-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var user = document.getElementById("username").value.trim().toLowerCase();
-      var pass = document.getElementById("password").value;
+      var pass = document.getElementById("password").value.trim().toLowerCase();
 
-      var known = !window.game || window.game.hasItem("credentials");
+      var known = !window.game || (window.game.has("found_username") && window.game.has("found_password"));
 
       if (known && user === "sanawasthere" && pass === "venus") {
         if (window.game) {

@@ -2,6 +2,7 @@ class_name Computer
 extends StaticBody3D
 
 signal screen_closed
+signal power_changed(powered: bool)
 
 const DESKTOP_SCENE := preload("res://desktop.tscn")
 
@@ -57,6 +58,7 @@ func set_powered(value: bool) -> void:
 		desktop.shut_down()
 		close_screen()
 	_apply_power()
+	power_changed.emit(value)
 
 
 func is_screen_open() -> bool:

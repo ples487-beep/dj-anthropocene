@@ -113,7 +113,8 @@ a:hover {
   padding-left: 16px;
 }
 
-.tabs a {
+.tabs a,
+.tabs span {
   background: #fff;
   border: 1px solid #c8d4dc;
   border-bottom: none;

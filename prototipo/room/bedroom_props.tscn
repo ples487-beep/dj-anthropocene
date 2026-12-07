@@ -1,32 +1,17 @@
 [gd_scene format=4 uid="uid://b4ixjl6em7cks"]
 
-[ext_resource type="PackedScene" uid="uid://7s6jxncluw43" path="res://assets/psx/bed_5.glb" id="1_cqkrb"]
-[ext_resource type="PackedScene" uid="uid://nccmhrdmh6mm" path="res://assets/psx/table_large_3.glb" id="2_s4vuo"]
-[ext_resource type="PackedScene" uid="uid://ktrmtspm73q6" path="res://assets/psx/chair_mp_3.glb" id="3_eby1y"]
-[ext_resource type="PackedScene" uid="uid://b02jesue71sdc" path="res://assets/psx/shelf_mp_7.glb" id="4_yqodn"]
-[ext_resource type="PackedScene" uid="uid://dnv07i6qguscx" path="res://assets/psx/wardrobe_mp_1.glb" id="5_234kq"]
-[ext_resource type="PackedScene" uid="uid://1qjmmtoi6cei" path="res://assets/psx/bedside_table_1.glb" id="6_degmr"]
-[ext_resource type="PackedScene" uid="uid://cbwf8lbwcsv5a" path="res://assets/psx/pillow_mp_1.glb" id="7_0usm1"]
-[ext_resource type="PackedScene" uid="uid://byrd1hdlb8m1c" path="res://assets/psx/pc_mp_1.glb" id="9_y45je"]
 [ext_resource type="PackedScene" uid="uid://dfy75d88nvrqv" path="res://assets/psx/pc_keyboard_mp_1.glb" id="10_n3hyq"]
-[ext_resource type="PackedScene" uid="uid://cyww0lpbapb7n" path="res://assets/psx/mouse_pad_mp_1.glb" id="11_qfars"]
 [ext_resource type="PackedScene" uid="uid://bunihyrcwcmpu" path="res://assets/psx/pc_mouse_mp_1.glb" id="12_7huch"]
 [ext_resource type="PackedScene" uid="uid://bu7gbi8o8uun1" path="res://assets/psx/pc_speaker_1_left.glb" id="13_26iwr"]
 [ext_resource type="PackedScene" uid="uid://hcbyfm0ka6do" path="res://assets/psx/pc_speaker_1_right.glb" id="14_u7hcv"]
 [ext_resource type="PackedScene" uid="uid://yi1te5xo8cnr" path="res://assets/psx/notebook_1.glb" id="15_doimw"]
-[ext_resource type="PackedScene" uid="uid://c1txuepdhd58g" path="res://assets/psx/pen_mp_1.glb" id="16_7tu61"]
 [ext_resource type="PackedScene" uid="uid://dynirvnfo71uq" path="res://assets/psx/potted_cactus_mp_1.glb" id="17_sn2tq"]
 [ext_resource type="PackedScene" uid="uid://yt6odfdtgwmy" path="res://assets/psx/handheld_game_console_1.glb" id="18_jy0ld"]
-[ext_resource type="PackedScene" uid="uid://bhwai7p2jlp86" path="res://assets/psx/book_mp_4.glb" id="19_wu1my"]
 [ext_resource type="PackedScene" uid="uid://bjbis1uf1bw1a" path="res://assets/psx/book_mp_1.glb" id="20_cggdd"]
 [ext_resource type="PackedScene" uid="uid://btdxy36pavpf7" path="res://assets/psx/book_mp_3.glb" id="21_skyv7"]
 [ext_resource type="PackedScene" uid="uid://bfy607dtdiyi5" path="res://assets/psx/book_mp_2.glb" id="22_o68vt"]
 [ext_resource type="PackedScene" uid="uid://vge2r02f3rmh" path="res://assets/psx/vhs_tape_1.glb" id="23_ikv8b"]
 [ext_resource type="PackedScene" uid="uid://b8jg16y43wsd5" path="res://assets/psx/photo_frame_mp_1.glb" id="24_q8kx5"]
-[ext_resource type="PackedScene" uid="uid://cgqk3ukhoo3a3" path="res://assets/psx/cell_phone_3.glb" id="25_4woi4"]
-[ext_resource type="PackedScene" uid="uid://cdb8x5ojh88rq" path="res://assets/psx/open_book_mp_1.glb" id="26_lwt6j"]
-[ext_resource type="PackedScene" uid="uid://c1j17wb6yv0t4" path="res://assets/psx/cobweb_1.glb" id="29_dg04t"]
-[ext_resource type="PackedScene" uid="uid://6mdkwgkwo84" path="res://assets/psx/ceiling_lamp_1_on.glb" id="30_5ck7x"]
 [ext_resource type="Material" uid="uid://bn0djiqam4yw2" path="res://materials/flat/mat_madeira_escura.tres" id="37_26iwr"]
 [ext_resource type="Material" uid="uid://cwukxlp74ldgq" path="res://materials/flat/mat_cinza_medio.tres" id="37_n3hyq"]
 [ext_resource type="Material" uid="uid://sm454rj3x00g" path="res://materials/flat/mat_branco.tres" id="38_qfars"]
@@ -728,20 +713,12 @@ shadow_mesh = SubResource("ArrayMesh_6ow34")
 
 [node name="BedroomProps" type="Node3D" unique_id=1176348]
 
-[node name="Bed" parent="." unique_id=1153050944 instance=ExtResource("1_cqkrb")]
-transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, -0.68, 0, 2.7)
-visible = false
-
 [node name="BedCollision" type="StaticBody3D" parent="." unique_id=1281742903]
 visible = false
 
 [node name="Shape" type="CollisionShape3D" parent="BedCollision" unique_id=927347438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68599963, 0.57728076, 2.6999989)
 shape = SubResource("BoxShape3D_iry3x")
-
-[node name="Desk" parent="." unique_id=1393768328 instance=ExtResource("2_s4vuo")]
-transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, 3.25, 0, 2.02)
-visible = false
 
 [node name="DeskCollision" type="StaticBody3D" parent="." unique_id=1534512787]
 visible = false
@@ -750,20 +727,12 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2439983, 0.54600024, 2.0199983)
 shape = SubResource("BoxShape3D_bwiyw")
 
-[node name="Chair" parent="." unique_id=21685310 instance=ExtResource("3_eby1y")]
-transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, 2.45, 0, 1.97)
-visible = false
-
 [node name="ChairCollision" type="StaticBody3D" parent="." unique_id=44712662]
 visible = false
 
 [node name="Shape" type="CollisionShape3D" parent="ChairCollision" unique_id=1414403934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4386759, 0.5980455, 1.9700629)
 shape = SubResource("BoxShape3D_fg404")
-
-[node name="Bookshelf" parent="." unique_id=1358996977 instance=ExtResource("4_yqodn")]
-transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.52, 0, 3.78)
-visible = false
 
 [node name="BookshelfCollision" type="StaticBody3D" parent="." unique_id=890971411]
 visible = false
@@ -772,19 +741,11 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5199995, 1.014, 3.7799988)
 shape = SubResource("BoxShape3D_ah4bt")
 
-[node name="Wardrobe" parent="." unique_id=1010892273 instance=ExtResource("5_234kq")]
-transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.33, 0, -0.55)
-visible = false
-
 [node name="WardrobeCollision" type="StaticBody3D" parent="." unique_id=1185050298]
 
 [node name="Shape" type="CollisionShape3D" parent="WardrobeCollision" unique_id=769831684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3300023, 1.2600001, -0.55)
 shape = SubResource("BoxShape3D_u42ls")
-
-[node name="BedsideTable" parent="." unique_id=1795714508 instance=ExtResource("6_degmr")]
-transform = Transform3D(-1.2, 0, -1.04907336e-07, 0, 1.2, 0, 1.04907336e-07, 0, -1.2, 0.57, 0, 3.87)
-visible = false
 
 [node name="BedsideTableCollision" type="StaticBody3D" parent="." unique_id=678638193]
 
@@ -792,20 +753,8 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.570002, 0.38400027, 3.8590236)
 shape = SubResource("BoxShape3D_naaym")
 
-[node name="Pillow" parent="." unique_id=1593816792 instance=ExtResource("7_0usm1")]
-transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, -0.68, 0.73431873, 3.9)
-visible = false
-
-[node name="Tower" parent="." unique_id=909475880 instance=ExtResource("9_y45je")]
-transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.3, 1.0919995, 2.45)
-visible = false
-
 [node name="Keyboard" parent="." unique_id=1554310426 instance=ExtResource("10_n3hyq")]
 transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, 3, 1.0919995, 1.66)
-
-[node name="MousePad" parent="." unique_id=682624818 instance=ExtResource("11_qfars")]
-transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3, 1.0919995, 2.15)
-visible = false
 
 [node name="Mouse" parent="." unique_id=397877544 instance=ExtResource("12_7huch")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3, 1.0968003, 2.15)
@@ -819,19 +768,11 @@ transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-
 [node name="Notebook" parent="." unique_id=224242763 instance=ExtResource("15_doimw")]
 transform = Transform3D(1.1817694, 0, 0.20837782, 0, 1.2, 0, -0.20837782, 0, 1.1817694, 3.4668775, 1.0919995, 2.44134)
 
-[node name="Pen" parent="." unique_id=499845213 instance=ExtResource("16_7tu61")]
-transform = Transform3D(0.9829825, 0, 0.6882918, 0, 1.2, 0, -0.6882918, 0, 0.9829825, 3.2, 1.1170506, 2.8)
-visible = false
-
 [node name="Cactus" parent="." unique_id=693090516 instance=ExtResource("17_sn2tq")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.5, 1.0919995, 0.8388829)
 
 [node name="Console" parent="." unique_id=1085872896 instance=ExtResource("18_jy0ld")]
 transform = Transform3D(0.4104242, 0, 1.1276312, 0, 1.2, 0, -1.1276312, 0, 0.4104242, 3.2889495, 0.83467317, 3.4144392)
-
-[node name="BookOnDesk" parent="." unique_id=2044120845 instance=ExtResource("19_wu1my")]
-transform = Transform3D(1.1954337, 0, 0.10458689, 0, 1.2, 0, -0.10458689, 0, 1.1954337, 2.95, 1.0919995, 1.2)
-visible = false
 
 [node name="BookA" parent="." unique_id=1040870889 instance=ExtResource("20_cggdd")]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 3.5, 2.0280004, 3.65)
@@ -850,22 +791,6 @@ transform = Transform3D(0.12543412, 0, -1.1934264, 0, 1.2, 0, 1.1934264, 0, 0.12
 
 [node name="PhotoFrame" parent="." unique_id=2030269223 instance=ExtResource("24_q8kx5")]
 transform = Transform3D(-1.2, 0, -1.04907336e-07, 0, 1.2, 0, 1.04907336e-07, 0, -1.2, 0.7067528, 0.76799965, 3.835627)
-
-[node name="Phone" parent="." unique_id=767440714 instance=ExtResource("25_4woi4")]
-transform = Transform3D(1.1276312, 0, 0.41042417, 0, 1.2, 0, -0.41042417, 0, 1.1276312, -0.3, 0.74123335, 2)
-visible = false
-
-[node name="OpenBook" parent="." unique_id=890849643 instance=ExtResource("26_lwt6j")]
-transform = Transform3D(1.0392305, 0, 0.6, 0, 1.2, 0, -0.6, 0, 1.0392305, -0.9, 0.73162365, 2.3)
-visible = false
-
-[node name="Cobweb" parent="." unique_id=498835871 instance=ExtResource("29_dg04t")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.59, 4.5, 4.38)
-visible = false
-
-[node name="CeilingLamp" parent="." unique_id=251520414 instance=ExtResource("30_5ck7x")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 1.05, 4.52, 0.66)
-visible = false
 
 [node name="Rug" type="MeshInstance3D" parent="." unique_id=1905705536]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.2, 0.006, 2.4)

@@ -37,16 +37,62 @@
 		"(It's not like anyone's coming over.)"
 	],
 	"poster": [
-		"(Misaki, Magical Detective. Season 2 was a masterpiece, I don't care what anyone says.)",
+		"(My butterfly poster. It's so detailed it looks like it could fly right off the wall.)",
 		"(The corner got ripped when I moved in. I keep meaning to fix it.)"
 	],
-	"poster_note": [
-		"(The ripped corner... there's something tucked behind the poster.)",
-		"(A sticky note. In my handwriting.)",
-		"(\"apocapedia - user: sana, pass: venus.\")",
-		"(So I really did make an account. When?)"
-	],
 	"poster_after": [
-		"(Misaki, Magical Detective. She'd have figured this Apocapedia thing out by now.)"
+		"(VENUS. Why would I hide that behind a poster?)"
+	],
+	"poster_venus": [
+		"(The ripped corner... there's something written on the back of the poster.)",
+		"(One word, in my handwriting.)",
+		"(\"VENUS\".)"
+	],
+	"poster_day2": [
+		"(...my butterfly poster.)",
+		"(It used to look real. Now it looks drawn. Flat. Like a kid's sticker.)",
+		"(Was it always like this?)"
+	],
+	"shelf_book": [
+		"(There's a book on my shelf I don't remember buying. A butterfly on the cover.)",
+		"(Every page has only one thing written on it.)",
+		"(\"SANAWASTHERE\". Over and over again.)"
+	],
+	"shelf_after": [
+		"(The butterfly book. SANAWASTHERE, page after page. I'm not opening it again.)"
+	],
+	"credentials_combined": [
+		"(SANAWASTHERE... and VENUS.)",
+		"(A username and a password?)"
+	],
+	"venus_vague": [
+		"(So vague…)"
+	],
+	"night_spooked": [
+		"(Nope. Nope nope nope.)",
+		"(It's just a creepypasta wiki. Someone's dumb idea of a joke.)",
+		"(I'm going to sleep.)",
+		"(...with the light on.)"
+	],
+	"day_2_title": "DAY 2",
+	"day_2_morning": [
+		"(Woke up at noon. Cereal for lunch, which is basically breakfast.)",
+		"(Brushed my teeth. Didn't brush my hair.)",
+		"(I never answered Misaki last night. Oops.)"
+	],
+	"day_2_fast_boot": [
+		"(Huh. It's on already?)",
+		"(It usually takes forever to start.)",
+		"(...I'll keep that in mind.)"
+	],
+	"reveal_index": [
+		"(It kept me logged in.)",
+		"(Everything looks different... and nothing works except the Venus page.)"
+	],
+	"reveal_venus": [
+		"(\"It happened in 2036\"?)",
+		"(My computer says it's 2029.)",
+		"(This is so creepy...)",
+		"(...but I'm not stopping now.)"
 	]
 }

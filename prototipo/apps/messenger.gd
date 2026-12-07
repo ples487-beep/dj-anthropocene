@@ -3,10 +3,14 @@ extends HSplitContainer
 
 const ME_COLOR := "#7fb2ff"
 const THEM_COLOR := "#ff7eb3"
+const REPLY_HINT := "Click to reply..."
+const REPLY_CHAR_TIME := 0.03
 
 var _contacts: ItemList
 var _log: RichTextLabel
 var _typing: Label
+var _reply: Button
+var _typing_reply: bool = false
 var _contact: String = ""
 
 
@@ -33,10 +37,20 @@ func _init() -> void:
 	_typing.modulate = Color(1.0, 1.0, 1.0, 0.6)
 	column.add_child(_typing)
 
+	_reply = Button.new()
+	_reply.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_reply.focus_mode = Control.FOCUS_NONE
+	_reply.clip_text = true
+	_reply.custom_minimum_size = Vector2(0.0, 34.0)
+	_reply.pressed.connect(_on_reply_pressed)
+	column.add_child(_reply)
+
 
 func _ready() -> void:
 	Chat.message_added.connect(_on_message_added)
 	Chat.typing_changed.connect(_on_typing_changed)
+	Chat.reply_requested.connect(func(_contact_name: String, _text: String) -> void: _update_reply())
+	Chat.reply_sent.connect(_update_reply)
 	_refresh_contacts()
 
 
@@ -46,6 +60,7 @@ func select(contact: String) -> void:
 		if _contacts.get_item_text(index) == contact:
 			_contacts.select(index)
 	_render()
+	_update_reply()
 
 
 func _refresh_contacts() -> void:
@@ -67,13 +82,43 @@ func _render() -> void:
 func _format(message: Dictionary, index: int) -> String:
 	var sender: String = message.get("from", "")
 	var mine := sender == Chat.ME
-	var name := "me" if mine else sender
+	var name := Chat.ME_NAME if mine else sender
 	var color := ME_COLOR if mine else THEM_COLOR
 	var line := "[color=%s][b]%s:[/b][/color] %s" % [color, _escape(name), _escape(message.get("text", ""))]
 	var link: Dictionary = message.get("link", {})
 	if not link.is_empty():
 		line += " [url=%d][u]%s[/u][/url]" % [index, _escape(link.get("text", link.get("url", "link")))]
 	return line + "\n"
+
+
+func _update_reply() -> void:
+	if _typing_reply:
+		return
+	var waiting: bool = not Chat.pending_reply.is_empty() and Chat.pending_reply.get("contact", "") == _contact
+	_reply.disabled = not waiting
+	_reply.text = REPLY_HINT if waiting else ""
+
+
+func _on_reply_pressed() -> void:
+	if _typing_reply or Chat.pending_reply.is_empty():
+		return
+	_typing_reply = true
+	_reply.disabled = true
+	var text: String = Chat.pending_reply.get("text", "")
+	var start := Time.get_ticks_msec()
+	var shown := 0
+	while shown < text.length():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		shown = mini(int((Time.get_ticks_msec() - start) / 1000.0 / REPLY_CHAR_TIME), text.length())
+		_reply.text = text.left(shown)
+	await get_tree().create_timer(0.3).timeout
+	if not is_inside_tree():
+		return
+	_typing_reply = false
+	Chat.send_reply()
+	_update_reply()
 
 
 func _escape(text: String) -> String:
