@@ -5,7 +5,7 @@ signal finished
 signal _advanced
 signal _chosen(index: int)
 
-const CHARACTERS_PER_SECOND := 45.0
+const CHARACTERS_PER_SECOND := 25.0
 
 var _box: PanelContainer
 var _speaker: Label

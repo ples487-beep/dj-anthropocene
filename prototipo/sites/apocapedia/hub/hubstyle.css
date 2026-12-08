@@ -20,6 +20,7 @@ img { max-width: 100%; }
 
 
 .portal {
+  width: 820px;
   max-width: 820px;
   margin: 0 auto;
   background-color: #ffffff;

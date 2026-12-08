@@ -58,7 +58,8 @@ h1{
   z-index: 1;
   box-sizing: border-box;
   width: 720px;
-  height: 460px;
+  height: auto;
+  max-height: 460px;
   padding: 0 24px;
   display: flex;
   flex-direction: column;
