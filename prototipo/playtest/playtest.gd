@@ -15,7 +15,7 @@ extends Node
 const DIR := "user://playtests"
 const COUNTER_PATH := DIR + "/test_counter.txt"
 const SEPARATOR := ", "
-const ENABLED_BY_DEFAULT := false
+const ENABLED_BY_DEFAULT := true 
 
 ## Story flags the logger reacts to. Set them from the scenes/cutscenes that
 ## implement each beat.

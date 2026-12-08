@@ -29,6 +29,7 @@ Audio="*res://audio/audio.gd"
 Chat="*res://chat/chat.gd"
 Save="*res://save/save.gd"
 Pause="*res://menu/pause.gd"
+Sounds="*res://audio/sounds.gd"
 
 [display]
 
