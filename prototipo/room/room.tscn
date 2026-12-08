@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://eysnobk3fh3s" path="res://assets/poster_puzzle.webp" id="20_poster_puzzle"]
 [ext_resource type="Texture2D" uid="uid://6sqepprv0myn" path="res://assets/poster_pos_puzzle.webp" id="21_poster_pos"]
 [ext_resource type="Texture2D" uid="uid://dvitgcrlqjxx6" path="res://assets/livros.webp" id="22_livros"]
+[ext_resource type="AudioStream" uid="uid://synxqocwq6ey" path="res://audio/sounds/wind_turbine.wav" id="23_u0gyo"]
 
 [sub_resource type="StandardMaterial3D" id="Material_wall"]
 albedo_color = Color(0.38, 0.43, 0.46, 1)
@@ -78,6 +79,14 @@ fog_enabled = true
 fog_light_color = Color(0.1, 0.11, 0.13, 1)
 fog_density = 0.025
 
+[sub_resource type="StandardMaterial3D" id="Material_books"]
+transparency = 1
+albedo_texture = ExtResource("22_livros")
+
+[sub_resource type="QuadMesh" id="QuadMesh_books"]
+material = SubResource("Material_books")
+size = Vector2(0.45, 0.32)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_psx"]
 shader = ExtResource("13_psx")
 shader_parameter/rows = 360.0
@@ -91,13 +100,7 @@ albedo_texture = ExtResource("19_poster_pre")
 [sub_resource type="QuadMesh" id="QuadMesh_poster"]
 size = Vector2(1.5, 1.04)
 
-[sub_resource type="StandardMaterial3D" id="Material_books"]
-transparency = 1
-albedo_texture = ExtResource("22_livros")
-
-[sub_resource type="QuadMesh" id="QuadMesh_books"]
-material = SubResource("Material_books")
-size = Vector2(0.45, 0.32)
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_sauwg"]
 
 [node name="Room" type="Node3D" unique_id=602109297]
 
@@ -464,6 +467,10 @@ computer = NodePath("../Computer")
 pc_shot = NodePath("../Computer/Shot")
 player_start = NodePath("../PlayerStart")
 
+[node name="ShelfBooks" type="MeshInstance3D" parent="." unique_id=1520846193]
+transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 3, 1.15, 3.78)
+mesh = SubResource("QuadMesh_books")
+
 [node name="BedroomProps" parent="." unique_id=1319980226 instance=ExtResource("11_props")]
 
 [node name="Lighting" type="Node3D" parent="." unique_id=1470976615]
@@ -505,16 +512,21 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.594, 1.9, 2.6)
 material_override = SubResource("Material_poster")
 mesh = SubResource("QuadMesh_poster")
 
-[node name="ShelfBooks" type="MeshInstance3D" parent="." unique_id=1520846193]
-transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 3, 1.15, 3.78)
-mesh = SubResource("QuadMesh_books")
-
 [node name="WallPosterTexture" type="Node" parent="." unique_id=1730592214 node_paths=PackedStringArray("target")]
 script = ExtResource("18_flagtex")
 target = NodePath("../WallPoster")
 base = ExtResource("19_poster_pre")
 flags = Array[StringName]([&"found_password", &"day_2"])
 textures = Array[Texture2D]([ExtResource("20_poster_puzzle"), ExtResource("21_poster_pos")])
+
+[node name="janela" type="AudioStreamPlayer3D" parent="." unique_id=55081387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1744938, 0, 5.184371)
+stream = ExtResource("23_u0gyo")
+volume_db = -15.172
+
+[node name="pc loop" type="AudioStreamPlayer3D" parent="." unique_id=1807417679]
+stream = SubResource("AudioStreamWAV_sauwg")
+volume_db = -27.586
 
 [editable path="Computer"]
 [editable path="quarto"]
