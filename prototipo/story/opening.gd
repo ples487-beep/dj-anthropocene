@@ -20,6 +20,9 @@ func _ready() -> void:
 
 func _run() -> void:
 	if not Story.has_flag(&"pc_booted"):
+		await Fx.show_cg("res://assets/sana.webp", 0.5)
+		await Cutscene.lines(GameData.text(&"opening_cg"))
+		await Fx.hide_cg()
 		await Cutscene.play(_intro)
 		await _boot()
 		await _wait_for_room()

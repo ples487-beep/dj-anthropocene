@@ -5,7 +5,6 @@ const DIR := "res://audio/sounds"
 const VENTO := ["%s/wind_turbine.wav" % DIR, -34.0]
 const VENTO_DIST := 6.0
 const BOOT := ["%s/computer_startup.wav" % DIR, -12.0]
-const STARTUP := ["%s/startup.wav" % DIR, -10.0]
 const CLIQUE := ["%s/mouse_click.wav" % DIR, -8.0]
 const NOTIF := ["%s/notification_1.wav" % DIR, -6.0]
 const GLITCH := ["%s/glitch1.wav" % DIR, -10.0]
@@ -24,7 +23,6 @@ const PASSOS := [
 var _vento: AudioStreamPlayer
 var _boot: AudioStreamPlayer
 var _foi_ligado := false
-var _espera_fim := false
 var _unread := 0
 var _notif_ms := 0
 var _passo_ms := 0
@@ -61,15 +59,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var pc := _pc()
 	if pc:
-		if pc.powered and not _foi_ligado:
-			if _boot.stream:
-				_boot.play()
-			_espera_fim = true
-		elif not pc.powered:
-			_espera_fim = false
-		if _espera_fim and not (pc.get("booting") == true or pc.get("is_booting") == true):
-			_espera_fim = false
-			_sfx(STARTUP)
+		if pc.powered and not _foi_ligado and _boot.stream:
+			_boot.play()
 		_foi_ligado = pc.powered
 
 	_vento_tick(pc)
@@ -96,7 +87,10 @@ func _on_unread(n: int) -> void:
 
 
 func _on_web(a: Variant = null, b: Variant = null) -> void:
-	if (a is Dictionary and a.get("type") == "glitch") or (b is Dictionary and b.get("type") == "glitch") or a == "glitch" or b == "glitch":
+	if (a is Dictionary and a.get("type") == "glitch") or (b is Dictionary and b.get("type") == "glitch"):
+		_sfx(GLITCH)
+		return
+	if (a is String and a == "glitch") or (b is String and b == "glitch"):
 		_sfx(GLITCH)
 
 

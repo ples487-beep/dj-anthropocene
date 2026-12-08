@@ -8,6 +8,8 @@ var _glitch: ColorRect
 var _glitch_material: ShaderMaterial
 var _fade_tween: Tween
 var _glitch_tween: Tween
+var _cg_rect: TextureRect
+var _cg_tween: Tween
 
 
 func _init() -> void:
@@ -37,6 +39,15 @@ func _init() -> void:
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	add_child(_title)
+
+	_cg_rect = TextureRect.new()
+	_cg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_cg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cg_rect.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	_cg_rect.hide()
+	add_child(_cg_rect)
 
 
 func fade_out(duration: float = 0.6, color: Color = Color.BLACK) -> void:
@@ -76,11 +87,13 @@ func is_faded() -> bool:
 
 
 func clear() -> void:
-	for tween in [_fade_tween, _glitch_tween]:
+	for tween in [_fade_tween, _glitch_tween, _cg_tween]:
 		if tween:
 			tween.kill()
 	_fade.color = Color(0.0, 0.0, 0.0, 0.0)
 	_glitch.hide()
+	if _cg_rect.visible:
+		_cg_rect.hide()
 
 
 func _process(_delta: float) -> void:
@@ -98,3 +111,27 @@ func _fade_to(target: Color, duration: float) -> void:
 
 func _set_glitch_strength(value: float) -> void:
 	_glitch_material.set_shader_parameter(&"strength", value)
+
+
+func show_cg(path: String, fade_in_duration: float = 0.0) -> void:
+	if _cg_tween:
+		_cg_tween.kill()
+	var texture := load(path) as Texture2D
+	if not texture:
+		push_warning("FX: Could not load CG texture: " + path)
+		return
+	_cg_rect.texture = texture
+	_cg_rect.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	_cg_rect.show()
+	if fade_in_duration > 0.0:
+		_cg_tween = create_tween()
+		_cg_tween.tween_property(_cg_rect, ^"modulate:a", 1.0, fade_in_duration)
+		await _cg_tween.finished
+
+
+func hide_cg(fade_out_duration: float = 0.0) -> void:
+	if _cg_tween:
+		_cg_tween.kill()
+	_cg_rect.modulate.a = 0.0
+	_cg_rect.hide()
+	_cg_rect.texture = null
