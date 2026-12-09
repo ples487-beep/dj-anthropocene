@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://c0p0erlw0boai"]
 
+[ext_resource type="FontFile" uid="uid://bvb6vetxu8rtq" path="res://sites/apocapedia/apocapedia/fonts/LiberationSans-Regular.ttf" id="1_c6135"]
 [ext_resource type="Texture2D" uid="uid://dxnl4pekkgus5" path="res://assets/misakicon.png" id="1_ta7kh"]
+
+[sub_resource type="Theme" id="Theme_ta7kh"]
+default_font = ExtResource("1_c6135")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sauwg"]
 bg_color = Color(0.9137255, 0.972549, 0.98039216, 1)
@@ -14,6 +18,14 @@ content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
 bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hykkx"]
 content_margin_left = 10.0
@@ -34,6 +46,7 @@ corner_radius_bottom_left = 8
 custom_minimum_size = Vector2(560, 400)
 offset_right = 40.0
 offset_bottom = 40.0
+theme = SubResource("Theme_ta7kh")
 
 [node name="Contacts" type="ItemList" parent="." unique_id=469885224]
 visible = false
@@ -94,6 +107,9 @@ text = "new message(1)"
 [node name="Log" type="RichTextLabel" parent="Fundo/Margem/Column" unique_id=1831721432]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_colors/font_selected_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_colors/table_border = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_8x8wi")
 
 [node name="Typing" type="Label" parent="Fundo/Margem/Column" unique_id=1514804294]
@@ -102,5 +118,9 @@ layout_mode = 2
 [node name="Reply" type="Button" parent="Fundo/Margem/Column" unique_id=256748593]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3882353, 0.4117647, 0.41568628, 1)
+theme_override_colors/font_focus_color = Color(0.3882353, 0.4117647, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.3882353, 0.4117647, 0.41568628, 1)
+theme_override_colors/font_hover_color = Color(0.3882353, 0.4117647, 0.41568628, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_hykkx")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_hykkx")

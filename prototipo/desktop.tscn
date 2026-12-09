@@ -1,22 +1,27 @@
 [gd_scene format=3 uid="uid://nl1j7xuxksbu"]
 
+[ext_resource type="FontFile" uid="uid://cocyvhysl3ll0" path="res://assets/fonts/NotoSans-VariableFont_wdth,wght.ttf" id="1_6lsg3"]
 [ext_resource type="Script" uid="uid://b418jjevt5er7" path="res://desktop.gd" id="1_ed6rk"]
 [ext_resource type="Texture2D" uid="uid://cfl2o77syklxr" path="res://assets/wallpaper.jpg" id="1_qcmjx"]
 [ext_resource type="Texture2D" uid="uid://bgehurpev4gfp" path="res://assets/tempicon2.png" id="2_qcmjx"]
 [ext_resource type="Texture2D" uid="uid://cbfs3s7s4qrx1" path="res://assets/tempicon1.png" id="3_ed6rk"]
 [ext_resource type="Texture2D" uid="uid://c8c8waumo8duu" path="res://assets/tempicon3.png" id="4_wiyix"]
-[ext_resource type="Texture2D" path="res://assets/icon_chat.svg" id="5_chat"]
+[ext_resource type="Texture2D" uid="uid://dj7pp452q7ndr" path="res://assets/icon_chat.svg" id="5_chat"]
 
-[node name="Desktop" type="Control"]
+[sub_resource type="Theme" id="Theme_dbg8r"]
+default_font = ExtResource("1_6lsg3")
+
+[node name="Desktop" type="Control" unique_id=1368744213]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_dbg8r")
 script = ExtResource("1_ed6rk")
 
-[node name="Wallpaper" type="TextureRect" parent="."]
+[node name="Wallpaper" type="TextureRect" parent="." unique_id=544321545]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +33,7 @@ texture = ExtResource("1_qcmjx")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Icons" type="VBoxContainer" parent="."]
+[node name="Icons" type="VBoxContainer" parent="." unique_id=475717920]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -40,12 +45,11 @@ offset_bottom = 480.0
 grow_horizontal = 0
 theme_override_constants/separation = 16
 
-[node name="Explorer" type="Button" parent="Icons"]
+[node name="Explorer" type="Button" parent="Icons" unique_id=1816344596]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "Explorer"
 icon = ExtResource("2_qcmjx")
@@ -53,12 +57,11 @@ flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="MyPc" type="Button" parent="Icons"]
+[node name="MyPc" type="Button" parent="Icons" unique_id=638571773]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "My pc"
 icon = ExtResource("3_ed6rk")
@@ -66,12 +69,11 @@ flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="Trash" type="Button" parent="Icons"]
+[node name="Trash" type="Button" parent="Icons" unique_id=1374401693]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "Trash"
 icon = ExtResource("4_wiyix")
@@ -79,7 +81,19 @@ flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="Windows" type="Control" parent="."]
+[node name="Messenger" type="Button" parent="Icons" unique_id=204918231]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+text = "Messenger"
+icon = ExtResource("5_chat")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Windows" type="Control" parent="." unique_id=1297300032]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,7 +103,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Taskbar" type="ColorRect" parent="."]
+[node name="Taskbar" type="ColorRect" parent="." unique_id=626277068]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -100,7 +114,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.08, 0.1, 0.16, 0.92)
 
-[node name="Tasks" type="HBoxContainer" parent="Taskbar"]
+[node name="Tasks" type="HBoxContainer" parent="Taskbar" unique_id=1917256293]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,7 +126,7 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Clock" type="Label" parent="Taskbar"]
+[node name="Clock" type="Label" parent="Taskbar" unique_id=829012551]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -124,16 +138,3 @@ grow_horizontal = 0
 grow_vertical = 2
 horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="Messenger" type="Button" parent="Icons"]
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-text = "Messenger"
-icon = ExtResource("5_chat")
-flat = true
-icon_alignment = 1
-vertical_icon_alignment = 0

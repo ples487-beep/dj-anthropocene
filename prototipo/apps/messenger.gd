@@ -10,40 +10,25 @@ var _contacts: ItemList
 var _log: RichTextLabel
 var _typing: Label
 var _reply: Button
+var _newmsg: Label
 var _typing_reply: bool = false
 var _contact: String = ""
 
 
 func _init() -> void:
-	split_offset = 160
+	var cena: Control = load("res://apps/messenger.tscn").instantiate()
+	add_child(cena)
 
-	_contacts = ItemList.new()
-	_contacts.custom_minimum_size = Vector2(140.0, 0.0)
-	_contacts.item_selected.connect(_on_contact_selected)
-	add_child(_contacts)
+	_contacts = cena.find_child("Contacts", true, false) as ItemList
+	_log = cena.find_child("Log", true, false) as RichTextLabel
+	_typing = cena.find_child("Typing", true, false) as Label
+	_reply = cena.find_child("Reply", true, false) as Button
+	_newmsg = cena.find_child("NewMsg", true, false) as Label
 
-	var column := VBoxContainer.new()
-	add_child(column)
-
-	_log = RichTextLabel.new()
 	_log.bbcode_enabled = true
-	_log.scroll_following = true
-	_log.selection_enabled = true
-	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_contacts.item_selected.connect(_on_contact_selected)
 	_log.meta_clicked.connect(_on_meta_clicked)
-	column.add_child(_log)
-
-	_typing = Label.new()
-	_typing.modulate = Color(1.0, 1.0, 1.0, 0.6)
-	column.add_child(_typing)
-
-	_reply = Button.new()
-	_reply.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_reply.focus_mode = Control.FOCUS_NONE
-	_reply.clip_text = true
-	_reply.custom_minimum_size = Vector2(0.0, 34.0)
 	_reply.pressed.connect(_on_reply_pressed)
-	column.add_child(_reply)
 
 	
 
@@ -59,6 +44,8 @@ func _ready() -> void:
 	Chat.typing_changed.connect(_on_typing_changed)
 	Chat.reply_requested.connect(func(_contact_name: String, _text: String) -> void: _update_reply())
 	Chat.reply_sent.connect(_update_reply)
+	Chat.unread_changed.connect(_on_unread_changed)
+	_on_unread_changed(Chat.unread)
 	_refresh_contacts()
 
 
@@ -95,7 +82,7 @@ func _format(message: Dictionary, index: int) -> String:
 	var line := "[color=%s][b]%s:[/b][/color] %s" % [color, _escape(name), _escape(message.get("text", ""))]
 	var link: Dictionary = message.get("link", {})
 	if not link.is_empty():
-		line += " [url=%d][u]%s[/u][/url]" % [index, _escape(link.get("text", link.get("url", "link")))]
+			line += " [url=%d][color=#0645ff][b][u]%s[/u][/b][/color][/url]" % [index, _escape(link.get("text", link.get("url", "link")))]
 	return line + "\n"
 
 
@@ -160,3 +147,7 @@ func _on_contact_selected(index: int) -> void:
 
 func _on_meta_clicked(meta: Variant) -> void:
 	Chat.open_link(_contact, int(str(meta)))
+
+
+func _on_unread_changed(n: int) -> void:
+	_newmsg.text = "new message (%d)" % n if n > 0 else "no new messages"
