@@ -202,7 +202,7 @@ blend_time = 0.8
 hide_player = true
 
 [node name="Shelf" type="Camera3D" parent="Shots" unique_id=2126405580]
-transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 2.45, 1.55, 3.78)
+transform = Transform3D(0, 0.4895559, -0.87197196, 0, 0.87197196, 0.4895559, 1, 0, 0, 2.3760514, 1.6578896, 3.575517)
 fov = 60.0
 far = 50.0
 script = ExtResource("5_shot")
@@ -469,6 +469,7 @@ player_start = NodePath("../PlayerStart")
 
 [node name="ShelfBooks" type="MeshInstance3D" parent="." unique_id=1520846193]
 transform = Transform3D(0, 0.35599536, -0.93448776, 0, 0.93448776, 0.35599536, 1, 0, 0, 3, 1.15, 3.78)
+visible = false
 mesh = SubResource("QuadMesh_books")
 
 [node name="BedroomProps" parent="." unique_id=1319980226 instance=ExtResource("11_props")]
