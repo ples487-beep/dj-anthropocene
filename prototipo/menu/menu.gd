@@ -1,7 +1,7 @@
 extends Control
 
 const GAME_SCENE := "res://room/room.tscn"
-const BACKGROUND := preload("res://assets/wallpaper.jpg")
+const BACKGROUND := preload("res://assets/menu.webp")
 
 var _buttons: VBoxContainer
 var _continue: Button
@@ -17,6 +17,10 @@ func _ready() -> void:
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	theme = load("res://menu/menu_theme.tres")
+	var vazio := StyleBoxEmpty.new()
+	for estado in ["normal", "hover", "pressed", "focus", "disabled"]:
+		theme.set_stylebox(estado, "Button", vazio)
 	add_child(background)
 
 	var shade := ColorRect.new()
@@ -28,13 +32,21 @@ func _ready() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
+	var margem := MarginContainer.new()
+	margem.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margem.add_theme_constant_override(&"margin_left", 90)
+	margem.add_theme_constant_override(&"margin_top", 120)
+	add_child(margem)
+
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 28)
-	center.add_child(column)
+	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	margem.add_child(column)
 
 	var title := Label.new()
 	title.text = "apocapedia"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.add_theme_font_size_override(&"font_size", 64)
 	title.add_theme_color_override(&"font_outline_color", Color.BLACK)
 	title.add_theme_constant_override(&"outline_size", 8)
@@ -61,8 +73,13 @@ func _ready() -> void:
 func _add_button(text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(260.0, 48.0)
-	button.add_theme_font_size_override(&"font_size", 22)
+	button.add_theme_font_size_override(&"font_size", 28)
+	button.add_theme_color_override(&"font_color", Color("C9D6D9"))
+	button.add_theme_color_override(&"font_hover_color", Color("FFFFFF"))
+	button.add_theme_color_override(&"font_focus_color", Color("FFFFFF"))
+	button.add_theme_color_override(&"font_pressed_color", Color("9FE8FF"))
 	button.pressed.connect(action)
 	_buttons.add_child(button)
 	return button

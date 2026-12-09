@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://jbomnci6hb86"]
+
+[ext_resource type="FontFile" uid="uid://cusmdbim1prai" path="res://assets/fonts/Trade-Gothic-Bold.otf" id="1_v4imr"]
+
+[resource]
+default_font = ExtResource("1_v4imr")
