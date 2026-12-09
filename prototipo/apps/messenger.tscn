@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://c0p0erlw0boai"]
+
+[ext_resource type="Texture2D" uid="uid://dxnl4pekkgus5" path="res://assets/misakicon.png" id="1_ta7kh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sauwg"]
+bg_color = Color(0.9137255, 0.972549, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6135"]
+bg_color = Color(0.9137255, 0.972549, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8x8wi"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hykkx"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Messenger" type="HSplitContainer" unique_id=929508667]
+custom_minimum_size = Vector2(560, 400)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Contacts" type="ItemList" parent="." unique_id=469885224]
+visible = false
+layout_mode = 2
+
+[node name="Fundo" type="PanelContainer" parent="." unique_id=1203240757]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sauwg")
+
+[node name="Margem" type="MarginContainer" parent="Fundo" unique_id=368711358]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Column" type="VBoxContainer" parent="Fundo/Margem" unique_id=90145327]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Header" type="PanelContainer" parent="Fundo/Margem/Column" unique_id=842802948]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c6135")
+
+[node name="HBox" type="HBoxContainer" parent="Fundo/Margem/Column/Header" unique_id=991274382]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Avatar" type="TextureRect" parent="Fundo/Margem/Column/Header/HBox" unique_id=680276176]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("1_ta7kh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Fundo/Margem/Column/Header/HBox" unique_id=522995984]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="Fundo/Margem/Column/Header/HBox/Info" unique_id=1621546195]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_font_sizes/font_size = 22
+text = "misakifan98"
+
+[node name="Tag" type="Label" parent="Fundo/Margem/Column/Header/HBox/Info" unique_id=672717797]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+text = "<team fortress>"
+
+[node name="NewMsg" type="Label" parent="Fundo/Margem/Column/Header/HBox/Info" unique_id=1066509303]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3764706, 0.4, 0.40392157, 1)
+text = "new message(1)"
+
+[node name="Log" type="RichTextLabel" parent="Fundo/Margem/Column" unique_id=1831721432]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_8x8wi")
+
+[node name="Typing" type="Label" parent="Fundo/Margem/Column" unique_id=1514804294]
+layout_mode = 2
+
+[node name="Reply" type="Button" parent="Fundo/Margem/Column" unique_id=256748593]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hykkx")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hykkx")

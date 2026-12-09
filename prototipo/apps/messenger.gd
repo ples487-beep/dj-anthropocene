@@ -1,8 +1,8 @@
 class_name Messenger
 extends HSplitContainer
 
-const ME_COLOR := "#7fb2ff"
-const THEM_COLOR := "#ff7eb3"
+const ME_COLOR := "#2a6fd6"
+const THEM_COLOR := "#c2185b"
 const REPLY_HINT := "Click to reply..."
 const REPLY_CHAR_TIME := 0.03
 
@@ -44,6 +44,14 @@ func _init() -> void:
 	_reply.custom_minimum_size = Vector2(0.0, 34.0)
 	_reply.pressed.connect(_on_reply_pressed)
 	column.add_child(_reply)
+
+	
+
+	
+	
+	
+		
+	
 
 
 func _ready() -> void:
