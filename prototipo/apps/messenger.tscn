@@ -97,7 +97,7 @@ text = "misakifan98"
 [node name="Tag" type="Label" parent="Fundo/Margem/Column/Header/HBox/Info" unique_id=672717797]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-text = "<team fortress>"
+text = "<:PPP>"
 
 [node name="NewMsg" type="Label" parent="Fundo/Margem/Column/Header/HBox/Info" unique_id=1066509303]
 layout_mode = 2
