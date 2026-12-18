@@ -35,7 +35,8 @@ func _physics_process(delta: float) -> void:
 #ela anda para a frente agora : O 
 func _update_sprite(movement: Vector2) -> void:
 	if movement.is_zero_approx():
-		sprite.stop()
+		if sprite.animation != &"idle" or not sprite.is_playing():
+			sprite.play(&"idle")
 		return
 
 	var animation := sprite.animation
